@@ -299,7 +299,7 @@ export function LegalView({ kind, locale, t }: { kind: "privacy" | "terms" | "re
         <p className="fp-notice">{t.legalDisclaimer}</p>
         {kind === "privacy" && <><p>FlowPintail uses Windseed Account (Google OAuth) only when you sign in to purchase the Excel workbook, save scenarios, or submit a listing.</p><p>Aggregate visit metrics filter automated bots and never sell email addresses.</p></>}
         {kind === "terms" && <><p>Pricing figures reflect public vendor pages captured on 2026-12-20 for internal budgeting only. Confirm contract quotes, taxes, and overage rates directly with vendors.</p><p>FlowPintail does not provide legal, tax, medical, or HIPAA compliance advice.</p></>}
-        {kind === "refund" && <><p>Pro Workbook ($19 one-time) and Featured Listing ($34 one-time) payments are processed via Dodo Payments. Contact us via feedback within 14 days for any billing error or defective file refund.</p></>}
+        {kind === "refund" && <><p>Pro Workbook ($12 one-time) and Featured Listing ($29 one-time) payments are processed via Dodo Payments. Contact us via feedback within 14 days for any billing error or defective file refund.</p></>}
         <h2 style={{ marginTop: 20 }}>{t.feedbackTitle}</h2>
         <p>{t.feedbackLead}</p>
         <Suspense fallback={<p>{t.loadingLabel}</p>}><FeedbackFormLazy locale={locale} t={t} /></Suspense>
