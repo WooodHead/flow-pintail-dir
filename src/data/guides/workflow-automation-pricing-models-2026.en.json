@@ -1,0 +1,233 @@
+{
+  "title": "Workflow Automation & iPaaS Pricing Models (2026)",
+  "summary": "A field-verified breakdown of per-task, per-execution, compute-credit, and self-hosted open-source pricing across 27 workflow automation and iPaaS platforms checked on 2026-12-20, complete with annual lock-in math, license caveats, and verified vendor gaps.",
+  "published": "2026-12-20",
+  "readMinutes": 9,
+  "sections": [
+    {
+      "heading": "Why Comparing Headline Prices Fails Procurement Teams",
+      "paragraphs": [
+        "Most workflow automation vendors advertise entry tiers between $0 and $25 per month, yet renewal invoices routinely diverge by an order of magnitude once workflows move past initial pilots. The gap rarely stems from headline rate hikes. Instead, it comes from incompatible billing units hidden beneath similar marketing labels such as tasks, executions, credits, tool calls, transactions, and runtime hours.",
+        "On 2026-12-20, FlowPintail audited 160 workflow automation and iPaaS products and verified live public USD pricing or self-hosted licensing across 27 platforms. Those 27 verified records fall into four distinct billing models: 10 per-task and unit-bundled platforms, 5 per-execution platforms, 6 compute-credit or runtime-metered platforms, and 6 pure self-hosted open-source engines carrying a $0 software license.",
+        "This guide exists solely for internal software budgeting, vendor shortlisting, and procurement planning. Nothing in this analysis constitutes legal, tax, medical, accounting, or HIPAA compliance advice. Before signing an annual order form or redistributing source-available software, have qualified counsel review vendor contracts, data-processing addenda, and license obligations."
+      ],
+      "bullets": [
+        "10 verified per-task / unit-credit platforms: Zapier, Activepieces, Integrately, Albato, IFTTT, viaSocket, Whalesync, Gumloop, Lindy, and Flow XO.",
+        "5 verified per-execution / per-event platforms: n8n, Inngest, Hookdeck, Svix, and Coupler.io.",
+        "6 verified compute-credit / runtime platforms: Pipedream, Latenode, Windmill, Trigger.dev, Axiom.ai, and Val Town.",
+        "6 verified pure self-hosted $0-license engines: Node-RED, Kestra, Huginn, Automatisch, Langflow, and Dify."
+      ]
+    },
+    {
+      "heading": "Model 1: Per-Task and Bundled Credit Pricing",
+      "paragraphs": [
+        "Per-task pricing charges one unit each time an action step executes successfully inside a workflow. Buyers like the model during early trials because entry plans look cheap and require zero infrastructure setup. However, total spend equals runs multiplied by billable steps, which punishes multi-step branching, record lookups, formatting helpers, and line-item loops.",
+        "Zapier anchors this category with a Free tier at $0 for 100 tasks per month, Professional at $19.99 per month billed annually for 750 tasks (33% savings versus monthly billing), and Team at $69 per month billed annually for 2,000 tasks and 25 users. Multi-step Zaps consume one task per action step. Higher task sliders on Zapier vary by tier and require checking the live slider directly on Zapier's pricing page rather than assuming linear extrapolation.",
+        "Lower-cost task and transaction alternatives follow the same step-sensitive geometry with wider entry quotas. Integrately publishes Free at $0 (100 single-step tasks), Starter at $19.99 per month annual (2,000 tasks, 33% savings), Pro at $39 per month annual (10,000 tasks, 20% savings), and Growth at $99 per month annual (30,000 tasks, 20% savings). Albato lists Free at $0 (100 transactions), Basic at $15 per month annual ($22 monthly) for 1,000 transactions, and Pro at $65 per month annual ($93 monthly) starting at 5,000 transactions. IFTTT covers lightweight consumer and prosumer applets with Free at $0 (1,000 credits), Starter at $41.88 per year ($3.49/mo annual or $4.99 monthly, 5,000 credits), Plus at $65.88 per year ($5.49/mo or $7.99 monthly, 20,000 credits), and Pro at $167.88 per year ($13.99/mo or $19.99 monthly, 100,000 credits).",
+        "Several vendors reframe per-task pricing as flat credit bundles, tool-call passes, synced records, or interaction packs. Activepieces offers Free at $0 (1,000 credits, 5 users, unlimited flows), Plus at $20 per month flat (10,000 credits, 5 users), and Team at $200 per month flat (50,000 credits, 25 users), with overage listed at $0.007 per credit and two months free on annual billing (16.7% discount). viaSocket bills $0.25 per 1,000 tool calls through monthly passes: Free at $0 ($2 pass = 8,000 calls), $19 per month ($25 pass = 100,000 calls), and $99 per month ($150 pass = 600,000 calls). Whalesync prices two-way database sync at Free $0 (1,000 credits), then $20 per month for 20,000 credits plus $1 per additional 1,000 credits. Flow XO charges $25 per month on Standard (5,000 interactions, 15 active flows) plus $10 per month for each 25,000-interaction add-on pack, alongside a free starter tier. AI-focused tools Gumloop ($37/mo Pro for 20,000 credits, unlimited seats, BYO model keys with an 8% custom orchestration fee where applicable) and Lindy ($49.99/mo for 5,000–6,000 credits, $59.99 for 7,000, $69.99 for 8,000, and $79.99 for 15,000 credits) apply similar credit bundles to agent actions."
+      ],
+      "bullets": [
+        "Always check whether filters, formatters, routers, or failed retries consume tasks before projecting volume.",
+        "Track seat caps separately: Zapier Team includes 25 users, Activepieces Plus includes 5 users and Team includes 25, while Gumloop Pro offers unlimited seats.",
+        "On AI credit platforms such as Gumloop and Lindy, budget third-party model API tokens separately whenever you attach your own API keys.",
+        "Do not extrapolate Zapier's $19.99 and $69 entry tiers linearly to 50,000 or 100,000 tasks; pull a direct live quote."
+      ]
+    },
+    {
+      "heading": "Model 2: Per-Execution and Per-Event Pricing",
+      "paragraphs": [
+        "Per-execution pricing flips the unit economics by charging once when a workflow starts and runs to completion, regardless of how many nodes or steps live inside the canvas. For operations teams building 8-to-20-step CRM enrichment, billing reconciliation, or order-routing flows, decoupling price from node count eliminates the penalty for thorough validation, logging, and error handling.",
+        "n8n Cloud is the benchmark for general business workflows in this category. Verified USD Cloud rates with annual billing (saving 17% versus monthly) are Starter at $20 per month for 2,500 executions, Pro at $50 per month for 10,000 executions, and Business at $800 per month for 40,000 executions. Every n8n Cloud plan includes unlimited workflow steps and unlimited users. That combination keeps a 10,000-run, 10-step automation at $50 per month even though the same workload produces 100,000 individual step actions.",
+        "Developer-centric durable workflow platforms push per-execution quotas even higher when engineering teams write handlers in code. Inngest provides Free at $0 (50,000 executions, 5 seats), Pro at $99 per month (1 million executions, 15 seats), and Business at $499 per month (10 million executions, 30 seats). Specialized webhook infrastructure narrows the scope to event intake and outbound delivery: Hookdeck prices Developer at $0 (10,000 events, 1 user), Team starting at $39 per month (with pay-as-you-go rates listed at $0.35–$1.00 per additional 100,000 events), and Growth starting at $499 per month; Svix provides Free at $0, Basic at $20 per month (99.9% SLA) plus $0.0001 per attempted message, and Professional starting at $490 per month. Scheduled analytics sync tool Coupler.io prices Starter at $24 per month billed annually ($32 monthly, saving $96 per year), with multi-account plans starting at $99 per month annual ($132 monthly list in catalog modeling)."
+      ],
+      "bullets": [
+        "Per-execution pricing removes incentives to cram brittle mega-scripts into a single step just to avoid task fees.",
+        "Check Business-tier jumps carefully: n8n Cloud moves from $50/mo (10,000 runs) to $800/mo (40,000 runs), a 16x step increase for 4x the run ceiling.",
+        "Watch polling triggers on execution-billed plans: checking an inbox every minute creates roughly 43,200 runs per month even if zero emails arrive.",
+        "Pair webhook receivers like Hookdeck or Svix with a workflow engine when 90% of incoming traffic is filtered out before heavy processing."
+      ]
+    },
+    {
+      "heading": "Model 3: Compute-Credit and Runtime Metering",
+      "paragraphs": [
+        "Compute-credit and runtime-metered platforms charge according to actual CPU time, wall-clock duration, browser minutes, or hybrid formulas combining starts with step increments. This approach aligns vendor bills closer to underlying cloud infrastructure cost, making it appealing for fast data transforms and technical teams who optimize code efficiency.",
+        "Pipedream uses a transparent hybrid credit formula for production teams. Development is free ($0 with 10,000 credits), while the Startup production plan costs $99 per month billed annually ($150 per month monthly), includes 100 users (then $2 per extra user) and 10,000 usage credits, and bills $0.012 per additional credit. Under FlowPintail's catalog rule, each run charges 1 base credit plus 0.25 credits per step. That makes Pipedream far less punishing than pure 1-to-1 per-task billing on step count, yet still materially pricier than flat execution tiers once runs scale past 20,000 per month.",
+        "Pure runtime meters suit bursty scripts and browser automation. Latenode grants 10,000 CPU seconds free each month and bills $0.00012 per CPU second afterward (dropping to $0.00006 per CPU second above 5 million). Modeling assumes roughly 0.4 CPU seconds per lightweight API step, meaning slow document parsing or heavy AI retries increase bills proportionally. Axiom.ai meters browser RPA in monthly runtime hours: $15 for 5 hours, $50 for 30 hours, $150 for 100 hours, and $250 for 250 hours (assuming roughly 3 seconds per step for comparison modeling). Val Town offers Free at $0 (15-minute crons, 1-minute wall clock), Pro at $21 per month ($250/year, two months free versus $25 monthly), and Team at $167 per month (up to 5 million runs per day, $200 monthly list). Windmill Cloud starts at $120 per month Pro, with worker/enterprise bases at $170 per month plus $20 per builder and $50 per worker. Trigger.dev offers Cloud Free ($0 with $5 monthly credits, 20 concurrent), Hobby ($10/mo, $10 credits, 50 concurrent), and Pro ($50/mo, $50 credits, 200+ concurrent)."
+      ],
+      "bullets": [
+        "Always benchmark actual runtime duration on staging workloads; a single 15-second headless browser step costs 37.5x more CPU time than a 0.4-second webhook step.",
+        "Hybrid plans like Pipedream Startup include generous team seats (100 users) that can offset higher credit unit costs for larger engineering orgs.",
+        "Monitor retry loops on CPU-second and credit plans; an external API outage paired with tight retry intervals can drain a monthly quota overnight."
+      ]
+    },
+    {
+      "heading": "Model 4: Self-Hosted Open-Source and Source-Available Licensing",
+      "paragraphs": [
+        "Self-hosting eliminates per-task and per-execution vendor fees by shifting execution onto your own servers, containers, or VPC. However, procurement teams frequently blur two legally distinct categories: OSI-approved open-source licenses and source-available or fair-code licenses with commercial restrictions.",
+        "n8n is the most prominent example requiring careful license review. Its self-hosted codebase carries 214,744 GitHub stars as verified on 2026-12-20, but it is licensed under the Sustainable Use License, NOT MIT, Apache-2.0, or any OSI-approved open-source license. Internal business automation is commonly permitted under that license, while offering n8n as a commercial hosted SaaS or bundling it into a product sold to external customers carries strict limitations. Verify current Sustainable Use License text with legal counsel before any multi-tenant, agency, or customer-facing deployment.",
+        "Several alternatives do offer true permissive or copyleft OSI licenses with $0 license fees. Node-RED (23,996 GitHub stars) and Kestra (30,554 stars) use Apache-2.0; Huginn (50,831 stars) and Langflow (157,393 stars) use MIT; Automatisch (14,048 stars) uses an AGPL-3.0 core (with separate .ee. enterprise files); Trigger.dev (16,988 stars) uses Apache-2.0; Activepieces (26,212 stars) pairs an MIT core with proprietary Enterprise Edition features; Windmill (19,175 stars) mixes Apache-2.0 and AGPL-3.0; and Dify (163,385 stars) uses a Modified Apache-2.0 license with branding and multi-tenant conditions. Inngest (6,144 stars) uses SSPL-1.0 with an Apache-2.0 Future clause. Remember that $0 software license never means $0 total cost of ownership: budget cloud compute, managed Postgres/Redis backups, TLS/VPN hardening, upgrade maintenance, secrets rotation, alerting, and engineering hours separately."
+      ],
+      "bullets": [
+        "Never describe n8n as MIT, Apache, or OSI open source inside internal procurement memos or board decks.",
+        "Separate community core vs enterprise folders (Activepieces .ee and Automatisch .ee.) when confirming SSO, audit logs, and RBAC availability.",
+        "For AI self-hosted engines such as Dify and Langflow, include direct LLM API token bills and vector database hosting in the total annual budget."
+      ]
+    },
+    {
+      "heading": "Unpriced Vendors and Annual Lock-In Exposure (2026-12-20 Snapshot)",
+      "paragraphs": [
+        "Honest budgeting requires flagging missing or blocked pricing pages instead of filling spreadsheets with stale guesses. During FlowPintail's automated verification pass on 2026-12-20, four widely searched automation tools could not be locked to live static USD tables: Make (pricing page returned HTTP 403), Pabbly Connect (lifetime and recurring plans load dynamically via client-side checkout), Relay.app (pricing URL returned HTTP 404), and Zoho Flow (pricing loads dynamically via client script). Because their exact current tiers were unverified, FlowPintail assigns no fabricated prices to any of them and instructs buyers to capture timestamped screenshots directly from vendor billing screens before comparing bids.",
+        "Across verified platforms that publish both annual and monthly rates (or explicit annual discount percentages), skipping monthly flexibility saves between 16.7% and 34%. Pipedream offers the steepest verified discount at 34% ($99/mo annual vs $150/mo monthly). Zapier cites 33% annual savings, Integrately offers 33% on Starter and 20% on Pro and Growth, Albato saves roughly 30% ($15 vs $22 Basic; $65 vs $93 Pro), IFTTT saves roughly 30% across paid tiers, Coupler.io saves 25% ($24 vs $32 monthly), n8n saves 17%, and both Activepieces and Val Town effectively grant two free months (16.7% discount). Meanwhile, Latenode, Inngest, Trigger.dev, viaSocket, Whalesync, Flow XO, Axiom.ai, Gumloop, Lindy, Hookdeck, and Svix publish flat monthly rates without listed annual discounts.",
+        "A practical rule protects cash flow: run new automations month-to-month for 60 to 90 days to measure real step counts, retry rates, and webhook noise before committing to annual contracts. Locking in a 33% annual discount only saves money if you pick the right tier and stay on that platform for the full twelve months."
+      ],
+      "bullets": [
+        "Archive dated PDFs or screenshots of pricing pages for Make, Pabbly Connect, Relay.app, and Zoho Flow inside your procurement folder.",
+        "Calculate the break-even migration window: if switching to a cheaper execution platform takes 20 engineering hours, measure how many months of subscription savings pay back that labor.",
+        "Flag vendors whose published discount applies only after prepayment; verify refund and true-up rules for mid-year volume spikes."
+      ]
+    },
+    {
+      "heading": "Choosing the Right Pricing Model for Your Team",
+      "paragraphs": [
+        "Selecting a pricing model is simpler once you stop chasing the lowest sticker price and match billing mechanics to workflow shape. Non-technical teams running fewer than 2,000 simple linear actions per month optimize for builder speed and connector coverage rather than shaving $10 off licensing. Entry plans from Zapier, Integrately, Albato, Activepieces, or IFTTT keep risk minimal while proving business value.",
+        "Once workflows cross 10,000 monthly tasks, stretch past 5 steps per run, or iterate over multi-line orders and invoices, per-execution and compute-credit models pull sharply ahead. n8n Cloud ($50/mo Pro for 10,000 runs of unlimited steps), Inngest (50,000 free runs), viaSocket ($19/mo for 100,000 calls), and metered CPU platforms like Latenode prevent runaway bills without forcing teams to delete useful logging steps.",
+        "Finally, consider self-hosting only when you have at least one engineer comfortable owning Linux upgrades, database backups, secret rotation, and incident response—or when data residency rules require traffic to stay inside your private network. Remember to document internal budgeting assumptions clearly, mark license and regulatory reviews for qualified counsel, and re-audit consumption every quarter as automations compound."
+      ],
+      "bullets": [
+        "Under 2,000 tasks/month & non-technical owners: start with low-friction annual or monthly per-task tiers.",
+        "10,000+ steps/month & 6+ steps/workflow: prioritize per-execution tiers (n8n, Inngest) or low-rate call passes (viaSocket).",
+        "Developer-heavy event queues & durable code: compare Inngest, Trigger.dev, Pipedream, Hookdeck, and Svix.",
+        "Strict VPC control with DevOps staffing: evaluate MIT/Apache-2.0 engines (Node-RED, Kestra, Huginn, Langflow) alongside n8n Sustainable Use License compliance checks."
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "title": "Four Verified Workflow Automation Pricing Models (2026-12-20 Snapshot)",
+      "headers": ["Billing Model", "Verified Tools", "Representative Platforms", "Primary Billing Unit", "Cost Predictability", "Biggest Budget Risk"],
+      "rows": [
+        ["Per-task / unit credit", "10", "Zapier, Activepieces, Integrately, Albato, viaSocket, Whalesync, IFTTT, Flow XO, Gumloop, Lindy", "1 action step, credit, transaction, record, or interaction", "Medium (predictable only for fixed linear flows)", "Step bloat, line-item loops, and retry amplification"],
+        ["Per-execution / event", "5", "n8n, Inngest, Hookdeck, Svix, Coupler.io", "1 workflow start/run, event, or scheduled refresh", "High for deep multi-step flows", "High-frequency polling triggers & large tier jumps"],
+        ["Compute-credit / runtime", "6", "Pipedream, Latenode, Windmill, Trigger.dev, Axiom.ai, Val Town", "CPU seconds, runtime hours, credits, or worker seats", "Medium (depends on step latency)", "Slow browser/AI steps draining credits during spikes"],
+        ["Self-hosted OSS ($0 license)", "6", "Node-RED, Kestra, Huginn, Automatisch, Langflow, Dify", "$0 software license (pay infrastructure & labor)", "High for cloud infra, variable for staff time", "Unbudgeted DevOps hours, upgrades, and license misuse"]
+      ]
+    },
+    {
+      "title": "Live-Verified Entry and Mid-Tier Pricing Matrix (USD, Checked 2026-12-20)",
+      "headers": ["Platform", "Model", "Free Tier", "Published Paid Tiers (Annual Unless Noted)", "Key Included Limit / Notes"],
+      "rows": [
+        ["Zapier", "Per-task", "$0 (100 tasks/mo)", "Pro $19.99/mo (750 tasks); Team $69/mo (2,000 tasks)", "25 users on Team; higher sliders vary by tier (quote live)"],
+        ["n8n Cloud", "Per-execution", "$0 self-host license*", "Starter $20/mo (2.5k); Pro $50/mo (10k); Business $800/mo (40k)", "Unlimited steps & users; *self-host uses Sustainable Use License"],
+        ["Activepieces", "Flat credit", "$0 (1,000 credits, 5 users)", "Plus $20/mo (10k credits); Team $200/mo (50k credits)", "$0.007/credit overage; 2 mo free annual; 25 users on Team"],
+        ["Integrately", "Per-task", "$0 (100 single-step tasks)", "Starter $19.99/mo (2k); Pro $39/mo (10k); Growth $99/mo (30k)", "Annual rates; Starter saves 33%, Pro/Growth save 20%"],
+        ["Albato", "Per-task", "$0 (100 transactions)", "Basic $15/mo ($22 mo, 1k); Pro $65/mo ($93 mo, 5k+)", "Transaction bundles; 30% annual discount"],
+        ["IFTTT", "Per-task", "$0 (1,000 credits)", "Starter $3.49/mo (5k); Plus $5.49/mo (20k); Pro $13.99/mo (100k)", "Annualized ($41.88 / $65.88 / $167.88 per yr)"],
+        ["viaSocket", "Tool calls", "$0 ($2 pass = 8k calls)", "$19/mo ($25 pass = 100k calls); $99/mo ($150 pass = 600k calls)", "$0.25 per 1,000 tool calls"],
+        ["Whalesync", "Record credits", "$0 (1,000 credits)", "$20/mo (20k credits) + $1 per extra 1k credits", "Linear scaling (40k = $40, 100k = $100)"],
+        ["Flow XO", "Interactions", "Free starter tier", "Standard $25/mo (5k interactions, 15 flows)", "+$10/mo per 25,000 extra interactions"],
+        ["Pipedream", "Compute credit", "$0 dev (10k credits)", "Startup $99/mo annual ($150 monthly)", "100 users (+$2/extra), 10k credits, $0.012/extra credit"],
+        ["Latenode", "CPU seconds", "10,000 CPU sec/mo", "$0.00012/CPU sec ($0.00006/sec above 5M)", "Catalog models ~0.4 CPU sec per lightweight step"],
+        ["Inngest", "Per-execution", "$0 (50k runs, 5 seats)", "Pro $99/mo (1M runs, 15 seats); Business $499/mo (10M runs, 30 seats)", "Event-driven durable workflows"],
+        ["Trigger.dev", "Compute credit", "$0 ($5 credits, 20 conc.)", "Hobby $10/mo ($10 cr, 50 conc.); Pro $50/mo ($50 cr, 200+ conc.)", "Apache-2.0 repo (16,988 GitHub stars)"],
+        ["Windmill Cloud", "Compute credit", "$0 self-host license", "Cloud Pro $120+/mo; enterprise base $170 + $20/builder + $50/worker", "Apache-2.0 / AGPL-3.0 (19,175 GitHub stars)"],
+        ["Axiom.ai", "Runtime hours", "Free trial", "$15 (5h), $50 (30h), $150 (100h), $250 (250h) per month", "Browser RPA; modeled at ~3 sec/step"],
+        ["Val Town", "Compute credit", "$0 (15m cron, 1m clock)", "Pro $21/mo ($250/yr, $25 mo); Team $167/mo ($200 mo)", "Team allows up to 5M runs/day"],
+        ["Hookdeck", "Per-event", "$0 (10k events, 1 user)", "Team $39+/mo ($0.35–$1.00/100k extra); Growth $499+/mo", "Inbound webhook queueing and retries"],
+        ["Svix", "Per-message", "Free developer tier", "Basic $20/mo + $0.0001/msg (99.9% SLA); Pro $490+/mo", "Outbound webhook delivery SaaS"],
+        ["Coupler.io", "Per-refresh", "7-day free trial", "Starter $24/mo annual ($32 mo); multi-account $99+/mo annual", "Saves $96/yr on Starter annual plan"],
+        ["Gumloop / Lindy", "AI credits", "Gumloop 14d trial; Lindy $50 cr", "Gumloop Pro $37/mo (20k cr); Lindy $49.99–$79.99/mo (5k–15k cr)", "Gumloop BYO keys (8% fee where applicable)"]
+      ]
+    },
+    {
+      "title": "Annual vs Monthly Billing Discounts (Verified Published Ratios)",
+      "headers": ["Platform", "Verified Discount", "Annual Monthly Rate", "Monthly List / Implied Rate", "Annual Cash-Flow Note"],
+      "rows": [
+        ["Pipedream Startup", "34%", "$99.00/mo", "$150.00/mo (published)", "Saves $612/yr on base fee before credit overage"],
+        ["Zapier Pro / Team", "33%", "$19.99 / $69.00/mo", "$29.84 / $102.99/mo (implied)", "Monthly figure implied from 33% annual savings claim"],
+        ["Integrately Starter", "33%", "$19.99/mo", "$29.84/mo (implied)", "Pro ($39) and Growth ($99) list 20% annual savings"],
+        ["Albato Basic / Pro", "30%", "$15.00 / $65.00/mo", "$22.00 / $93.00/mo (published)", "Saves $84/yr (Basic) or $336/yr (Pro)"],
+        ["IFTTT Starter / Plus / Pro", "30%", "$3.49 / $5.49 / $13.99/mo", "$4.99 / $7.99 / $19.99/mo (published)", "Billed at $41.88 / $65.88 / $167.88 per year"],
+        ["Coupler.io Starter", "25%", "$24.00/mo", "$32.00/mo (published)", "Published $96/yr savings vs monthly billing"],
+        ["n8n Cloud Starter / Pro / Bus.", "17%", "$20 / $50 / $800/mo", "$24.10 / $60.24 / $963.86/mo (implied)", "Monthly implied from 17% discount note; verify checkout"],
+        ["Activepieces Plus / Team", "16.7% (2 mo free)", "$20 / $200 flat list", "$20 / $200 monthly list", "2 free months annual lowers effective base to $16.67 / $166.67"],
+        ["Val Town Pro / Team", "16.7% (2 mo free)", "$21.00 / $167.00/mo", "$25.00 / $200.00/mo (published)", "Pro billed $250/yr (exact 2 months free)"]
+      ]
+    },
+    {
+      "title": "Self-Hosted & Source-Available License Matrix (Checked 2026-12-20)",
+      "headers": ["Platform", "GitHub Stars", "Exact License", "OSI Open Source?", "Self-Host Cost", "Commercial Review Caution"],
+      "rows": [
+        ["n8n", "214,744", "Sustainable Use License", "No (source-available)", "$0 license + infra", "Restricted commercial resale/SaaS; counsel review required"],
+        ["Dify", "163,385", "Modified Apache-2.0", "No (additional terms)", "$0 license + infra", "Branding and multi-tenant conditions apply; budget LLM tokens"],
+        ["Langflow", "157,393", "MIT", "Yes", "$0 license + infra", "Permissive; LLM provider API usage billed separately"],
+        ["Huginn", "50,831", "MIT", "Yes", "$0 license + infra", "Permissive; self-manage Ruby/Docker server and upgrades"],
+        ["Kestra", "30,554", "Apache-2.0", "Yes", "$0 license + infra", "Enterprise Cloud edition requires custom sales quote"],
+        ["Activepieces", "26,212", "MIT core + EE", "Hybrid (MIT core)", "$0 core + infra", "SSO/audit enterprise features reside under separate EE terms"],
+        ["Node-RED", "23,996", "Apache-2.0", "Yes", "$0 license + infra", "Permissive; plan backups, auth, and connector maintenance"],
+        ["Windmill", "19,175", "Apache-2.0 / AGPL-3.0", "Yes (dual/mixed)", "$0 OSS + infra", "Verify AGPL-3.0 network-use obligations for client products"],
+        ["Trigger.dev", "16,988", "Apache-2.0", "Yes", "$0 OSS + infra", "Permissive TypeScript job runner; Cloud starts at $10/mo"],
+        ["Automatisch", "14,048", "AGPL-3.0 core", "Yes (core only)", "$0 core + infra", "Separate .ee. enterprise files require distinct commercial terms"],
+        ["Inngest", "6,144", "SSPL-1.0 / Apache-2.0 Future", "No (SSPL-1.0)", "$0 self-host + infra", "Check SSPL SaaS offering limits and Apache transition date"]
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is n8n officially open source under MIT or Apache-2.0?",
+      "answer": "No. While n8n has 214,744 GitHub stars and allows $0 self-hosting for internal workflows under many scenarios, its codebase uses the Sustainable Use License—a source-available, fair-code license, not an OSI-approved open-source license like MIT or Apache-2.0. Have legal counsel verify permitted commercial uses before embedding or reselling n8n to external clients."
+    },
+    {
+      "question": "Why are Make, Pabbly Connect, Relay.app, and Zoho Flow excluded from numeric pricing tables?",
+      "answer": "On 2026-12-20, Make's pricing page returned HTTP 403, Pabbly Connect loaded recurring and lifetime options dynamically, Relay.app's pricing URL returned HTTP 404, and Zoho Flow rendered prices via client-side script. Rather than guessing or copying stale third-party numbers, FlowPintail marks them unpriced until verified directly in a live browser quote."
+    },
+    {
+      "question": "Should buyers invent or extrapolate higher Zapier task slider prices?",
+      "answer": "No. FlowPintail's verified capture covers Zapier Free ($0, 100 tasks), Professional ($19.99/mo annual, 750 tasks), and Team ($69/mo annual, 2,000 tasks, 25 users). Higher task brackets vary by plan tier and discount policy, so procurement teams should capture live slider quotes directly on zapier.com/pricing before finalizing budgets."
+    },
+    {
+      "question": "How does Activepieces handle usage past 50,000 credits per month?",
+      "answer": "Activepieces publishes Plus at $20/mo flat (10,000 credits, 5 users), Team at $200/mo flat (50,000 credits, 25 users), overage at $0.007 per credit, and two months free on annual billing (16.7% discount). Always confirm in writing whether overage starts above your Plus or Team allowance before forecasting 100,000+ credit months."
+    },
+    {
+      "question": "Are LLM API token costs included in AI workflow platform pricing?",
+      "answer": "Usually only partially or not at all. Gumloop Pro ($37/mo, 20,000 credits) lets you bring your own model API keys (with an 8% custom orchestration fee where applicable), while self-hosted Dify and Langflow charge $0 orchestration license fees and leave all LLM provider token and vector database costs on your separate cloud invoices."
+    },
+    {
+      "question": "When is monthly billing smarter than taking a 30% annual discount?",
+      "answer": "Choose monthly billing for the first 60 to 90 days whenever workflow step count, polling frequency, or API retry behavior is unproven. Paying an extra $15 to $50 per month during discovery prevents locking into the wrong platform or tier for an entire year."
+    },
+    {
+      "question": "Does this pricing guide constitute legal, tax, medical, or HIPAA compliance advice?",
+      "answer": "No. Every rate, model, and license summary in this guide is prepared strictly for internal budgeting, vendor comparison, and procurement planning. It does not constitute legal, tax, medical, accounting, or HIPAA compliance advice. Always obtain written vendor security/compliance documentation and counsel approval for regulated workloads."
+    }
+  ],
+  "sources": [
+    { "label": "Zapier Pricing (checked 2026-12-20)", "url": "https://zapier.com/pricing" },
+    { "label": "n8n Cloud & Self-Hosted Pricing", "url": "https://n8n.io/pricing/" },
+    { "label": "Activepieces Pricing", "url": "https://www.activepieces.com/pricing" },
+    { "label": "Pipedream Pricing", "url": "https://pipedream.com/pricing" },
+    { "label": "Integrately Pricing", "url": "https://integrately.com/pricing" },
+    { "label": "Albato Pricing", "url": "https://albato.com/pricing" },
+    { "label": "Latenode Pricing", "url": "https://latenode.com/pricing" },
+    { "label": "Inngest Pricing", "url": "https://www.inngest.com/pricing" },
+    { "label": "Trigger.dev Pricing", "url": "https://trigger.dev/pricing" },
+    { "label": "Windmill Pricing", "url": "https://www.windmill.dev/pricing" },
+    { "label": "IFTTT Plans", "url": "https://ifttt.com/plans" },
+    { "label": "viaSocket Pricing", "url": "https://viasocket.com/pricing" },
+    { "label": "Whalesync Pricing", "url": "https://www.whalesync.com/pricing" },
+    { "label": "Gumloop Pricing", "url": "https://www.gumloop.com/pricing" },
+    { "label": "Lindy Pricing", "url": "https://www.lindy.ai/pricing" },
+    { "label": "Hookdeck Pricing", "url": "https://hookdeck.com/pricing" },
+    { "label": "Svix Pricing", "url": "https://www.svix.com/pricing/" },
+    { "label": "Coupler.io Pricing", "url": "https://www.coupler.io/pricing" },
+    { "label": "Flow XO Pricing", "url": "https://flowxo.com/pricing/" },
+    { "label": "Axiom.ai Pricing", "url": "https://axiom.ai/pricing" },
+    { "label": "Val Town Pricing", "url": "https://www.val.town/pricing" },
+    { "label": "Node-RED Official Site", "url": "https://nodered.org/" },
+    { "label": "Kestra Pricing", "url": "https://kestra.io/pricing" },
+    { "label": "Huginn GitHub Repository", "url": "https://github.com/huginn/huginn" },
+    { "label": "Automatisch Official Site", "url": "https://automatisch.io/" },
+    { "label": "Langflow Official Site", "url": "https://www.langflow.org/" },
+    { "label": "Dify Pricing", "url": "https://dify.ai/pricing" }
+  ]
+}

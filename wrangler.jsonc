@@ -1,0 +1,104 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "flow-pintail-dir",
+  "compatibility_date": "2025-11-18",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "main": "src/worker/index.ts",
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist/client"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "triggers": {
+    "crons": [
+      "15 8 * * *"
+    ]
+  },
+  "vars": {
+    "SITE_STAGE": "prod",
+    "WINDSEED_ACCOUNT_ORIGIN": "https://windseed.app",
+    "INDEXNOW_KEY": "01746a02c0e1d49177e1c2fad58ef2a7"
+  },
+  "routes": [
+    {
+      "pattern": "flowpintail.windseed.app/*",
+      "zone_name": "windseed.app"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "flow-pintail-dir-db",
+      "database_id": "588ae11d-760d-4ec3-95ad-f061601c6254",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "services": [
+    {
+      "binding": "WINDSEED_AUTH",
+      "service": "windseed-app"
+    }
+  ],
+  "env": {
+    "dev": {
+      "name": "flow-pintail-dir-dev",
+      "vars": {
+        "SITE_STAGE": "dev",
+        "WINDSEED_ACCOUNT_ORIGIN": "https://dev.windseed.app",
+        "INDEXNOW_KEY": "01746a02c0e1d49177e1c2fad58ef2a7"
+      },
+      "routes": [
+        {
+          "pattern": "flowpintail-dev.windseed.app/*",
+          "zone_name": "windseed.app"
+        }
+      ],
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "flow-pintail-dir-db-dev",
+          "database_id": "635b6188-82b3-4054-903c-a2f43c8d3984",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "services": [
+        {
+          "binding": "WINDSEED_AUTH",
+          "service": "windseed-app-dev"
+        }
+      ]
+    },
+    "prod": {
+      "name": "flow-pintail-dir",
+      "vars": {
+        "SITE_STAGE": "prod",
+        "WINDSEED_ACCOUNT_ORIGIN": "https://windseed.app",
+        "INDEXNOW_KEY": "01746a02c0e1d49177e1c2fad58ef2a7"
+      },
+      "routes": [
+        {
+          "pattern": "flowpintail.windseed.app/*",
+          "zone_name": "windseed.app"
+        }
+      ],
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "flow-pintail-dir-db",
+          "database_id": "588ae11d-760d-4ec3-95ad-f061601c6254",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "services": [
+        {
+          "binding": "WINDSEED_AUTH",
+          "service": "windseed-app"
+        }
+      ]
+    }
+  }
+}

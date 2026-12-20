@@ -1,0 +1,241 @@
+{
+  "title": "Self-Hosted Automation TCO & License Guide (n8n, Activepieces, Node-RED)",
+  "summary": "Field-researched total cost of ownership and license review across 11 self-hostable workflow automation and AI platforms, comparing verified 2026-12-20 cloud pricing against realistic infrastructure, labor, and compliance budgets.",
+  "published": "2026-12-20",
+  "readMinutes": 8,
+  "sections": [
+    {
+      "heading": "Why a $0 Self-Hosted License Rarely Produces a $0 Monthly Bill",
+      "paragraphs": [
+        "Every finance team reviewing workflow automation tools hits the same pitch within five minutes: skip per-task SaaS markups by deploying an open-source engine on your own server for free. In practice, the software license line item is only one slice of first-year spend. Hosting redundancy, managed databases, Redis queues, outbound proxies, error monitoring, credential vaults, breaking API updates, and staff hours usually dwarf the sticker price of entry-level cloud tiers.",
+        "This guide compares 11 self-hostable automation and AI orchestration platforms using live catalog data verified on 2026-12-20. It separates OSI-approved open-source licenses from restrictive source-available terms, models realistic infrastructure and engineering labor tiers, and identifies the exact execution cliffs where self-hosting stops being a hobby experiment and starts saving real cash.",
+        "Internal budgeting disclaimer: all estimates, licensing notes, and infrastructure profiles in this guide are strictly for internal software budgeting, procurement planning, and vendor evaluation. Nothing here constitutes legal advice, formal open-source license interpretation, tax advice, medical guidance, or HIPAA compliance approval. Teams handling regulated data or embedding third-party code in commercial software must consult qualified legal counsel and compliance specialists before deployment."
+      ],
+      "bullets": [
+        "Software license ($0) excludes compute, managed databases, backups, TLS routing, secrets storage, logging, and LLM token spend.",
+        "Maintenance labor dominates small deployments: six hours per month at $75/hr ($450/mo) costs nine times more than n8n Cloud Pro ($50/mo).",
+        "Self-hosting yields clear cash savings only when step multipliers, high execution cliffs (such as 40,000+ runs/mo), custom dependencies, or strict data-residency policies apply.",
+        "Treat self-hosted savings projections as sensitivity bands across $0, $50, $75, and $120 per hour fully loaded engineering rates rather than single-point promises."
+      ]
+    },
+    {
+      "heading": "License Audit Across 11 Self-Hostable Automation & AI Platforms",
+      "paragraphs": [
+        "Procurement teams frequently lump every GitHub repository with a Docker Compose file under the label 'open source.' That shortcut creates legal exposure. Among the 11 self-hostable platforms tracked in FlowPintail's verified catalog on 2026-12-20, only a subset carry OSI-approved permissive licenses suitable for unrestricted commercial modification and redistribution.",
+        "n8n is the most prominent example requiring careful wording. With 214,744 GitHub stars, n8n offers source-available self-hosting at a $0 license fee, yet it operates under the Sustainable Use License—not an OSI open-source license. Companies may run n8n internally for their own business operations, including internal workflows and internal apps, but they face strict limits on reselling hosted n8n, white-labeling it as a competing automation platform, or charging customers primarily for access to n8n workflows.",
+        "Open-core and dual-license models introduce a second boundary: enterprise features. Activepieces (26,212 stars) ships an MIT core with separate commercial EE modules, while Automatisch (14,048 stars) uses an AGPL-3.0 core with separate .ee. files. Windmill (19,175 stars) spans Apache-2.0 and AGPL-3.0 components, and Inngest (6,144 stars) uses SSPL-1.0 / Apache-2.0 Future terms. On the AI side, Dify (163,385 stars) operates under Modified Apache-2.0 with branding and multi-tenant conditions, whereas Langflow (157,393 stars) uses a permissive MIT license. Pure permissive engines—Node-RED (23,996 stars, Apache-2.0), Kestra (30,554 stars, Apache-2.0), Trigger.dev (16,988 stars, Apache-2.0), and Huginn (50,831 stars, MIT)—carry the fewest redistribution constraints for corporate IT teams."
+      ],
+      "bullets": [
+        "Internal-only use: Sustainable Use License (n8n) and AGPL-3.0 (Automatisch, parts of Windmill) are widely accepted for internal operations once counsel reviews user-facing boundaries.",
+        "Network copyleft check: AGPL-3.0 and SSPL-1.0 trigger source-disclosure obligations if modified software is exposed as a hosted service to external users; flag these early in RFP reviews.",
+        "Multi-tenant SaaS embedding: Dify's Modified Apache-2.0 includes branding and multi-tenant clauses, and n8n's Sustainable Use License bars commercial white-label hosting without a separate license agreement.",
+        "Lowest-friction corporate baseline: MIT (Activepieces core, Huginn, Langflow) and Apache-2.0 (Node-RED, Kestra, Trigger.dev) simplify internal approvals, though EE add-ons still require paid contracts.",
+        "Verify repository LICENSE files and enterprise directory markers before every major upgrade because vendors periodically adjust dual-license boundaries."
+      ]
+    },
+    {
+      "heading": "Anatomy of a Real Self-Hosted TCO Budget",
+      "paragraphs": [
+        "An accurate self-hosted budget splits recurring spend into three buckets: direct infrastructure, third-party runtime dependencies, and ongoing operational labor. Comparing only a $10 virtual private server against a managed SaaS subscription overlooks why production teams eventually migrate back to cloud plans—or hire dedicated platform engineers.",
+        "Direct infrastructure scales quickly once workflows touch customer payments, CRM records, or production webhooks. A lean single-node server running SQLite works for personal alerts and prototypes, but multi-user operations require a managed PostgreSQL database (automated point-in-time recovery), a Redis broker for queue workers, persistent volume snapshots, off-site encrypted backups, reverse-proxy TLS termination, uptime alerts, and centralized log retention. Under illustrative internal budgeting assumptions, moving from a lean single node ($25/mo) to a resilient production Docker setup ($125/mo) raises baseline infra fivefold before adding a single hour of engineering time.",
+        "Maintenance labor is less visible on purchase orders yet dominates total ownership cost. Someone owns OS patching, Docker image upgrades, database schema migrations, breaking third-party API changes (for example, rotating OAuth scopes or deprecated REST endpoints), webhook SSL renewal, disk cleanup after bulky execution logs, and incident triage at 2:00 a.m. Even mature engines require two to six hours per month in small-team setups and 12 to 16 hours per month once queue workers, staging environments, and on-call alerts enter production. Note that every infrastructure figure and hourly labor rate in our TCO tables is an illustrative budgeting assumption—not a vendor invoice—so finance leads should plug in their own internal blended hourly rates."
+      ],
+      "bullets": [
+        "Compute & memory: automation nodes spike on large JSON payloads, CSV transforms, and headless browser steps; size RAM with at least 40% headroom.",
+        "Database & execution log bloat: verbose run histories can fill small SSDs rapidly; schedule automated pruning policies and external archival from day one.",
+        "Secrets & egress controls: add external vault tooling (or cloud KMS) plus static outbound IP/NAT gateways when partner ERPs enforce IP allowlists.",
+        "LLM token costs (AI engines): Dify and Langflow charge $0 self-hosted license fees, yet production RAG traffic bills API tokens directly through model providers—often exceeding orchestration compute.",
+        "Observability & alerting: budget dedicated error tracking, dead-queue alerts, and synthetic webhook checks so silent failures do not drop customer orders."
+      ]
+    },
+    {
+      "heading": "Cloud vs Self-Hosted Break-Even Math: Crossing the 10k to 40k Execution Cliff",
+      "paragraphs": [
+        "Pricing models—not server specs—decide the break-even point between managed cloud and self-hosting. On 2026-12-20 verified pricing, n8n Cloud bills per execution with unlimited steps and users: Starter costs $20/mo ($240/yr) for 2,500 executions, Pro costs $50/mo ($600/yr) for 10,000 executions, and Business jumps to $800/mo ($9,600/yr) for 40,000 executions (annual billing saves 17%). That jump from $50 to $800 creates one of the sharpest pricing cliffs in the entire workflow automation market.",
+        "Below 10,000 monthly executions, managed n8n Cloud Pro ($600/yr) crushes any properly maintained self-hosted stack on loaded TCO. Even a lean SMB self-hosted environment at $125/mo infrastructure plus 6 hours/mo at $75/hr labor totals $575/mo ($6,900/yr)—over eleven times higher than Cloud Pro. Only teams omitting internal labor cost ($0/hr opportunity cost), requiring custom Node.js/Python libraries, or facing mandatory VPC data residency justify self-hosting under 10,000 runs per month.",
+        "Above 10,000 executions—especially approaching 40,000 runs × 10 steps (400,000 equivalent step-tasks)—the math flips dramatically. n8n Cloud Business hits $9,600/yr. At $75/hr labor, our illustrative SMB Production Docker stack ($6,900/yr) undercuts n8n Business by $2,700/yr while removing execution caps altogether. At $120/hr DevOps rates ($10,140/yr), labor swings the balance slightly back toward Cloud Business or alternative managed architectures. For comparison, Activepieces Cloud charges $20/mo flat (Plus, 10,000 credits, 5 users) or $200/mo flat (Team, 50,000 credits, 25 users) with overage listed at $0.007/credit—meaning 100,000 step-credits on Team adds $350/mo in overage ($550/mo or $6,600/yr total). Meanwhile, developer-centric platforms like Inngest Pro ($99/mo for 1M executions, 15 seats), Trigger.dev Pro ($50/mo base with $50 credits + compute), Windmill Cloud ($120/mo Pro or $170/mo + $20/builder + $50/worker), Latenode ($0.00012/CPU sec after 10k free sec), and viaSocket ($19/mo for 100k tool calls, $99/mo for 600k calls) frequently beat both n8n Business and self-hosted labor overhead for code-capable teams."
+      ],
+      "bullets": [
+        "Step-multiplier contrast: Zapier annual plans (save 33% vs monthly) cost $19.99/mo for 750 tasks and $69/mo for 2,000 tasks (1 task per action step), and Integrately Growth costs $99/mo for 30,000 tasks—demonstrating why multi-step flows leave task-billed SaaS long before self-hosting.",
+        "n8n execution cliff: $20 (2.5k runs) -> $50 (10k runs) -> $800 (40k runs) makes 10,001 to 40,000 runs the primary zone to audit self-hosting or Inngest/Activepieces alternatives.",
+        "Activepieces credit math: Plus ($20/mo) caps at 10k credits and Team ($200/mo) caps at 50k credits; heavy loop workflows should model $0.007/credit overage carefully against MIT self-hosting.",
+        "Windmill worker formula: 3 builders + 2 workers on enterprise/worker cloud pricing ($170 + $60 + $100) equals $330/mo ($3,960/yr), often cheaper than maintaining HA servers internally.",
+        "Pipedream baseline: Startup production plan costs $99/mo annual ($150/mo monthly) for 10,000 credits ($0.012 extra credit), giving ops teams a managed midpoint when developer connectors save build hours."
+      ]
+    },
+    {
+      "heading": "Hidden Non-Software Costs That Wreck First-Year Estimates",
+      "paragraphs": [
+        "Budgets built solely from cloud VM calculators routinely miss five operational surprises during the first twelve months. Accounting for them upfront keeps finance and engineering aligned when unexpected renewal quotes arrive.",
+        "First, OAuth app ownership shifts onto your company when self-hosting. On managed SaaS, connecting Google Workspace, Slack, HubSpot, or Microsoft 365 takes two clicks because the vendor already passed partner app verification. On a self-hosted instance, connecting Gmail, Drive, or Calendar often requires creating your own Google Cloud project, configuring redirect URIs, maintaining privacy links, and completing OAuth verification or refreshing testing tokens that expire weekly.",
+        "Second, enterprise security controls often live behind paid commercial EE folders. SSO/SAML, granular RBAC, external secrets managers (AWS Secrets Manager, Vault), multi-environment Git sync, and immutable audit logs rarely sit inside free MIT or AGPL cores. When an enterprise customer or internal auditor requests SSO six months after launch, teams discover they must either buy an EE license anyway or spend weeks bolting on reverse-proxy authentication workarounds. Third, bus-factor risk hits hard: if one developer builds 80 custom nodes and leaves without documentation, replacement contractors charge premium hourly rates to untangle upgrades. Fourth, multi-region egress, VPC peering, and NAT gateway fees on AWS or GCP quietly double raw VM bills. Fifth, upgrade regressions—especially across breaking connector versions—require staging clones and rollback snapshots before every production patch."
+      ],
+      "bullets": [
+        "OAuth verification delays: budget 1 to 3 engineering days plus review wait time for Google, Meta, or Microsoft connector app setup.",
+        "Paywalled EE features: price commercial upgrades for SSO/SAML, audit exports, and queue-mode HA before declaring a $0 core license viable.",
+        "Bus-factor documentation: require exported workflow JSON/YAML in Git plus a runbook per critical integration so operations survive staff turnover.",
+        "Unpriced SaaS benchmarks: Make (HTTP 403 during 2026-12-20 automated capture), Pabbly Connect (dynamic pricing), Relay.app (HTTP 404 pricing URL), and Zoho Flow (client-script quote) lack verified catalog rates—request written quotes rather than guessing numbers in TCO sheets.",
+        "Security patching SLAs: unpatched self-hosted workflow nodes hold broad API credentials for CRM, billing, and email systems, making CVE response speed mandatory."
+      ]
+    },
+    {
+      "heading": "Matching Engine Architecture to Your Team Profile",
+      "paragraphs": [
+        "Not every company should self-host the same category of engine. Matching the codebase style and license model to the people who actually fix broken workflows at 9:00 a.m. matters more than GitHub star counts alone.",
+        "Visual low-code operations teams (marketing ops, RevOps, finance admins) thrive on n8n or Activepieces because non-engineers can inspect payloads step by step. Teams prioritizing permissive MIT licensing with a clean SaaS fallback often shortlist Activepieces (MIT core + EE, 26,212 stars). Teams wanting the broadest visual community template library choose n8n (Sustainable Use License, 214,744 stars), staying on Cloud Pro ($50/mo) until execution volume or residency forces self-hosting. Teams preferring pure AGPL-3.0 self-hosted simplicity evaluate Automatisch (14,048 stars), verifying whether .ee. modules cover required features.",
+        "Engineering-led organizations behave differently. TypeScript product teams writing background jobs and durable retries gravitate toward Trigger.dev (Apache-2.0, 16,988 stars; Cloud Hobby $10/mo, Pro $50/mo) or Inngest (SSPL-1.0 / Apache-2.0 Future, 6,144 stars; Free 50k runs, Pro $99/mo for 1M runs). Internal tooling and data-ops teams writing Python, TypeScript, Go, or SQL pick Windmill (Apache-2.0 / AGPL-3.0, 19,175 stars) or Kestra (Apache-2.0, 30,554 stars) for declarative YAML orchestration. Lightweight webhook/IoT teams choose Node-RED (Apache-2.0, 23,996 stars) or Huginn (MIT, 50,831 stars) on compact Docker hosts. AI product teams building RAG and agent workflows evaluate Dify (Modified Apache-2.0, 163,385 stars) and Langflow (MIT, 157,393 stars)—remembering that direct LLM token invoices will dwarf compute bills."
+      ],
+      "bullets": [
+        "Ops-led SMB (<10k runs/mo): stay managed on n8n Cloud Pro ($50/mo) or Activepieces Plus ($20/mo) to avoid burning engineering hours.",
+        "High-step RevOps / agency (40k+ runs/mo): model self-hosted n8n or MIT Activepieces alongside Inngest Pro ($99/mo) before paying $800/mo Business tiers.",
+        "Engineering-heavy SaaS: favor code-first Git-reviewed engines (Trigger.dev, Windmill, Kestra, Inngest) over opaque UI-only builders.",
+        "Commercial embedding / white-label: screen for MIT or Apache-2.0 first (Node-RED, Kestra, Trigger.dev, Langflow, Huginn, Activepieces core) and send SUL, AGPL-3.0, SSPL-1.0, or Modified Apache-2.0 directly to legal counsel.",
+        "AI / RAG builders: track orchestrator infra separately from model API spend so token spikes do not masquerade as automation platform cost."
+      ]
+    },
+    {
+      "heading": "Internal Approval & Quarterly TCO Review Process",
+      "paragraphs": [
+        "A self-hosted automation decision should never become a permanent blind spot on the cloud bill. Run a brief sign-off packet before deployment, then audit real infra invoices and maintenance hours every quarter against live managed cloud alternatives.",
+        "Start by recording three baseline numbers: actual monthly workflow executions, average action steps per run (including loops and retry amplification), and blended internal hourly engineering cost. Document the exact license of the target repository—distinguishing Sustainable Use, AGPL-3.0, SSPL-1.0, Modified Apache-2.0, MIT, and Apache-2.0—and attach written sign-off if any workflow exposes functionality to external paying customers or processes sensitive personal, financial, or health data.",
+        "Set explicit migration triggers in the budgeting memo. For example: if monthly engineering upkeep exceeds eight hours for two consecutive quarters, evaluate moving back to managed cloud (such as n8n Cloud, Activepieces Cloud, Windmill Cloud, or Inngest). Conversely, if a managed vendor's tier jump adds more than $6,000/yr while internal platform capacity sits idle, pilot a staged self-hosted container deployment with automated backup restoration tests. Reiterate in the approval memo that these worksheets represent internal software budgeting estimates only—never legal, tax, medical, or HIPAA compliance determinations."
+      ],
+      "bullets": [
+        "Pre-launch sign-off packet: license check, OAuth ownership plan, backup restore test, secret storage design, and 12-month TCO range ($50–$120/hr labor sensitivity).",
+        "Monthly telemetry review: track execution count, failed runs, queue lag, disk usage growth, and LLM token spend per workflow.",
+        "Quarterly build-vs-buy audit: re-price current volume against live vendor pages because execution cliffs and overage rates shift annually.",
+        "Exit readiness drill: export full workflow definitions and test one clean restore on a separate host twice a year."
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "title": "Verified License & GitHub Ecosystem Audit (2026-12-20)",
+      "headers": [
+        "Platform",
+        "License (Catalog)",
+        "OSI Open Source?",
+        "GitHub Stars",
+        "Self-Host Core",
+        "Managed Cloud Benchmark",
+        "Key Restriction / Note"
+      ],
+      "rows": [
+        ["n8n", "Sustainable Use License", "No (source-available)", "214,744", "$0 license", "$20 (2.5k) / $50 (10k) / $800 (40k) mo annual", "Internal use allowed; commercial hosting/white-label restricted"],
+        ["Activepieces", "MIT core + EE", "Core: Yes (EE separate)", "26,212", "$0 core license", "Free $0 / Plus $20 (10k) / Team $200 (50k) mo", "Overage $0.007/credit; EE modules require separate license"],
+        ["Windmill", "Apache-2.0 / AGPL-3.0", "Mixed OSI", "19,175", "$0 license", "Cloud Pro from $120/mo; Ent $170+$20/b+$50/w", "Verify component license (Apache-2.0 vs AGPL-3.0) before embedding"],
+        ["Automatisch", "AGPL-3.0 core", "Yes (copyleft)", "14,048", "$0 core license", "Self-hosted primary", ".ee. files licensed separately; AGPL network copyleft on modifications"],
+        ["Node-RED", "Apache-2.0", "Yes (permissive)", "23,996", "$0 license", "Self-hosted primary", "Low-code event flow wiring; hosting and backups budgeted separately"],
+        ["Kestra", "Apache-2.0", "Yes (permissive)", "30,554", "$0 license", "Enterprise Cloud custom quote", "Declarative YAML orchestration; paid enterprise features separate"],
+        ["Huginn", "MIT", "Yes (permissive)", "50,831", "$0 license", "Self-hosted only", "Ruby/Docker agent network; higher manual integration maintenance"],
+        ["Langflow", "MIT", "Yes (permissive)", "157,393", "$0 license", "Self-hosted primary", "Visual AI/RAG builder; LLM API tokens billed directly by model vendors"],
+        ["Dify", "Modified Apache-2.0", "No (custom clauses)", "163,385", "$0 core license", "See official pricing page", "Branding and multi-tenant commercial conditions apply"],
+        ["Trigger.dev", "Apache-2.0", "Yes (permissive)", "16,988", "$0 license", "Free $0 / Hobby $10 / Pro $50 mo + compute", "TypeScript background jobs; concurrency tiers 20 / 50 / 200+"],
+        ["Inngest", "SSPL-1.0 / Apache-2.0 Future", "No (SSPL-1.0)", "6,144", "$0 self-host repo", "Free $0 (50k) / Pro $99 (1M) / Biz $499 (10M)", "Event-driven durable runs; SSPL restricts competing hosted services"]
+      ]
+    },
+    {
+      "title": "Illustrative Self-Hosted Infrastructure & Labor TCO Tiers (Budgeting Assumptions)",
+      "headers": [
+        "Deployment Tier",
+        "Monthly Infra Breakdown (Illustrative)",
+        "Infra / mo",
+        "Upkeep Hrs / mo",
+        "Total at $0/hr",
+        "Total at $75/hr",
+        "Total at $120/hr (Annual)"
+      ],
+      "rows": [
+        ["Lean Single-Node (Solo / Dev)", "$20 VPS + $5 off-site backup & uptime ping (no HA)", "$25", "2 hrs", "$25/mo ($300/yr)", "$175/mo ($2,100/yr)", "$265/mo ($3,180/yr)"],
+        ["Production Docker SMB (10k–40k runs)", "$60 app/worker nodes + $45 managed Postgres/Redis + $20 backups/logs", "$125", "6 hrs", "$125/mo ($1,500/yr)", "$575/mo ($6,900/yr)", "$845/mo ($10,140/yr)"],
+        ["Queue-Mode HA Mid-Market (40k+ runs)", "$260 multi-node workers + $140 HA DB/Redis + $80 secrets/monitoring", "$480", "14 hrs", "$480/mo ($5,760/yr)", "$1,530/mo ($18,360/yr)", "$2,160/mo ($25,920/yr)"]
+      ]
+    },
+    {
+      "title": "12-Month Cost Comparison: Managed Cloud vs Self-Hosted Scenarios",
+      "headers": [
+        "Workload Scenario",
+        "n8n Cloud Annualized",
+        "Activepieces / Peer Cloud",
+        "Developer Cloud Alt",
+        "Self-Hosted Infra Only",
+        "Self-Hosted + Labor ($75/hr)",
+        "Budget Takeaway"
+      ],
+      "rows": [
+        ["2,500 runs × 5 steps (12.5k tasks/mo)", "$240/yr (Starter $20/mo)", "$450/yr (Plus $20 + 2.5k×$0.007)", "$1,188/yr (Integrately Growth $99/mo, 30k cap)", "$300/yr (Lean)", "$2,100/yr (Lean, 2 hrs)", "Cloud wins easily; avoid server upkeep"],
+        ["10,000 runs × 10 steps (100k tasks/mo)", "$600/yr (Pro $50/mo)", "$6,600/yr (Team $200 + 50k×$0.007)", "$228/yr (viaSocket 100k calls) / $43.20/yr* (Latenode)", "$1,500/yr (SMB)", "$6,900/yr (SMB, 6 hrs)", "n8n Pro beats SMB self-host by $6,300/yr"],
+        ["40,000 runs × 10 steps (400k tasks/mo)", "$9,600/yr (Business $800/mo)", "$1,188/yr (viaSocket 600k calls pass)", "$1,188/yr (Inngest Pro 1M) / $3,960/yr (Windmill 3b+2w)", "$1,500/yr (SMB)", "$6,900/yr (SMB) / $10,140/yr ($120/hr)", "n8n Business cliff unlocks self-host & Inngest"],
+        ["200,000 jobs × 2 steps (400k steps/mo)", "Custom quote (>40k cap)", "Custom / MIT self-host", "$600/yr+ (Trigger.dev Pro) / $1,188/yr (Inngest Pro)", "$5,760/yr (HA)", "$18,360/yr (HA, 14 hrs)", "Code-first cloud saves ops overhead vs HA"]
+      ]
+    },
+    {
+      "title": "Enterprise Feature & Hidden-Cost Checklist (Core OSS vs Commercial EE)",
+      "headers": [
+        "Capability / Cost Item",
+        "Typical Self-Hosted Core",
+        "Commercial EE / Managed Cloud",
+        "Hidden Year-1 Budget Risk",
+        "Recommended Mitigation"
+      ],
+      "rows": [
+        ["SSO / SAML & granular RBAC", "Often absent or basic local login", "Included in paid Business/EE tiers", "Late audit blocker forcing unplanned upgrade", "Verify RBAC/SSO tier before PoC sign-off"],
+        ["OAuth app verification", "Customer owns Google/Meta/Slack app", "Vendor owns verified partner apps", "1–3 dev days + token expiry outages", "Inventory OAuth connectors prior to migration"],
+        ["Audit logs & log retention", "Local DB logs; grows rapidly", "Retention controls & export feeds", "SSD exhaustion and missing forensic history", "Enforce pruning windows + off-host log sink"],
+        ["External secrets vault", "Env vars or encrypted DB key", "Vault / KMS integration in EE", "Credential sprawl during rotation drills", "Require central secret manager or rotation SOP"],
+        ["Queue scaling & HA failover", "Manual Redis/worker setup", "Vendor-managed replicas & SLAs", "Lost webhooks during container restarts", "Load-test restart recovery with buffer queue"],
+        ["White-label / embedding", "Restricted on SUL, AGPL, Modified Apache", "Separate commercial OEM agreement", "Contractual breach if sold to clients", "Route external SaaS use cases to legal counsel"],
+        ["LLM token consumption", "Not included ($0 license ≠ $0 AI)", "Direct BYO API key or credit markup", "Runaway RAG/agent token invoices", "Set provider spend caps per workflow environment"],
+        ["Support SLA & CVE patching", "Community forums & GitHub issues", "Contractual SLA & security patches", "Unpatched CVEs holding CRM/ERP keys", "Assign named patching owner & monthly window"]
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is n8n open source under an OSI-approved license?",
+      "answer": "No. While n8n exposes its source code on GitHub (214,744 stars as of 2026-12-20) and allows self-hosting at a $0 license fee for internal business use, it uses the Sustainable Use License—a source-available fair-code license, not an OSI-approved open-source license. Teams planning to resell hosted access, embed workflows into a competing SaaS product, or remove attribution must obtain separate commercial terms or choose an MIT/Apache-2.0 engine."
+    },
+    {
+      "question": "Can we resell or embed n8n, Activepieces, Dify, or Automatisch inside our own SaaS product?",
+      "answer": "Do not assume redistribution rights without legal review. n8n's Sustainable Use License restricts commercial hosting and white-labeling, Dify's Modified Apache-2.0 imposes branding and multi-tenant conditions, Automatisch's AGPL-3.0 core triggers network copyleft obligations on modified code (with .ee. files separate), and Inngest uses SSPL-1.0 / Apache-2.0 Future terms. Activepieces' MIT core, Node-RED (Apache-2.0), Kestra (Apache-2.0), Trigger.dev (Apache-2.0), Langflow (MIT), and Huginn (MIT) carry fewer baseline barriers, though EE modules remain proprietary."
+    },
+    {
+      "question": "At what monthly execution volume does self-hosting n8n actually become cheaper than n8n Cloud?",
+      "answer": "On verified 2026-12-20 pricing, n8n Cloud Starter ($20/mo, 2,500 executions) and Pro ($50/mo, 10,000 executions) are dramatically cheaper than any properly maintained self-hosted stack once engineering labor is priced in. The crossover appears between 10,001 and 40,000 executions, where n8n Cloud Business jumps to $800/mo ($9,600/yr). At $75/hr labor, an illustrative SMB Docker setup ($6,900/yr) beats Cloud Business by $2,700/yr, though at $120/hr ($10,140/yr) Cloud Business or alternative tools like Inngest Pro ($99/mo) remain competitive."
+    },
+    {
+      "question": "How much infrastructure and engineering time should an SMB budget for production self-hosting?",
+      "answer": "As an illustrative budgeting baseline (not a vendor quote), plan roughly $125/mo in infrastructure for a non-HA production Docker setup with app/worker nodes, managed PostgreSQL, Redis queueing, automated off-site backups, and uptime monitoring, plus about 6 hours/mo of engineering maintenance for upgrades, credential rotation, and API breakages. High-availability multi-worker setups start closer to $480/mo in infrastructure and 14 hours/mo in upkeep. Always run sensitivity calculations at your company's real blended hourly rate."
+    },
+    {
+      "question": "Why do Dify and Langflow list $0 self-hosted licenses while still generating large monthly bills?",
+      "answer": "Both Dify (Modified Apache-2.0, 163,385 stars) and Langflow (MIT, 157,393 stars) charge $0 for their self-hosted orchestration code, but neither subsidizes external foundation model inference, vector database hosting, embedding jobs, or document storage. At production volumes, LLM token consumption and vector indexing almost always dominate total monthly spend. Track orchestrator infrastructure and AI provider invoices separately so budgeting forecasts stay realistic."
+    },
+    {
+      "question": "How do Apache-2.0 and MIT tools compare with AGPL-3.0 and SSPL-1.0 for internal corporate IT?",
+      "answer": "Permissive licenses such as Apache-2.0 (Node-RED, Kestra, Trigger.dev) and MIT (Activepieces core, Huginn, Langflow) generally pass corporate IT approval fastest because they do not impose network source-disclosure rules when modified internally. AGPL-3.0 (Automatisch core, parts of Windmill) and SSPL-1.0 (Inngest) are frequently workable for purely internal tooling, yet corporate legal teams typically restrict engineers from modifying those codebases for external customer-facing services without commercial agreements."
+    },
+    {
+      "question": "Does this TCO guide count as legal license guidance, tax advice, or HIPAA compliance approval?",
+      "answer": "No. FlowPintail publishes this guide strictly for internal software budgeting, vendor screening, and procurement comparison. Pricing snapshots reflect public vendor pages captured on 2026-12-20 (note: Latenode's table line assumes ~0.4 CPU sec per step per catalog modeling). This guide is not legal advice, tax guidance, medical advice, or HIPAA/SOC 2 compliance certification. Engage qualified legal counsel and certified auditors before approving regulated workloads or commercial license usage."
+    }
+  ],
+  "sources": [
+    { "label": "n8n Official Pricing & Sustainable Use License Benchmark", "url": "https://n8n.io/pricing/" },
+    { "label": "Activepieces Official Pricing (MIT core + EE)", "url": "https://www.activepieces.com/pricing" },
+    { "label": "Windmill Official Pricing (Apache-2.0 / AGPL-3.0)", "url": "https://www.windmill.dev/pricing" },
+    { "label": "Automatisch Official Website (AGPL-3.0 core)", "url": "https://automatisch.io/" },
+    { "label": "Node-RED Official Website (Apache-2.0)", "url": "https://nodered.org/" },
+    { "label": "Kestra Official Pricing (Apache-2.0)", "url": "https://kestra.io/pricing" },
+    { "label": "Huginn GitHub Repository (MIT)", "url": "https://github.com/huginn/huginn" },
+    { "label": "Langflow Official Website (MIT)", "url": "https://www.langflow.org/" },
+    { "label": "Dify Official Pricing (Modified Apache-2.0)", "url": "https://dify.ai/pricing" },
+    { "label": "Trigger.dev Official Pricing (Apache-2.0)", "url": "https://trigger.dev/pricing" },
+    { "label": "Inngest Official Pricing (SSPL-1.0 / Apache-2.0 Future)", "url": "https://www.inngest.com/pricing" },
+    { "label": "Zapier Official Pricing (Per-Task Benchmark)", "url": "https://zapier.com/pricing" },
+    { "label": "Pipedream Official Pricing (Developer Credit Benchmark)", "url": "https://pipedream.com/pricing" },
+    { "label": "Integrately Official Pricing (Annual Task Benchmark)", "url": "https://integrately.com/pricing" },
+    { "label": "Latenode Official Pricing (CPU-Second Benchmark)", "url": "https://latenode.com/pricing" },
+    { "label": "viaSocket Official Pricing (Tool-Call Pass Benchmark)", "url": "https://viasocket.com/pricing" }
+  ]
+}

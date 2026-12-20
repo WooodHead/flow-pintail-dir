@@ -1,0 +1,219 @@
+{
+  "title": "Tasks vs Executions: How Step Multipliers Inflate Bills",
+  "summary": "Exact step-multiplier math showing why a 10-step workflow consumes 10x more billable units on task-billed tools than on execution-billed platforms, built on live-verified 2026-12-20 pricing for Zapier, n8n, Activepieces, Integrately, Pipedream, Inngest, and more.",
+  "published": "2026-12-20",
+  "readMinutes": 9,
+  "sections": [
+    {
+      "heading": "The Multiplier Effect Behind Unexpected Automation Invoices",
+      "paragraphs": [
+        "Teams almost always underestimate automation costs when they forecast volume using business events rather than billable units. An e-commerce manager sees 2,000 monthly orders, an ops lead sees 5,000 inbound leads, or a finance analyst sees 10,000 invoice records. None of those figures equal the task count billed at checkout when every lookup, formatting action, upsert, email, and notification counts as a separate charge.",
+        "The divergence comes down to a single variable: the step multiplier. On per-task platforms, monthly consumption grows linearly with both runs and workflow depth (Runs × Effective Steps). On per-execution platforms, consumption ignores workflow depth entirely (Runs). On hybrid credit platforms such as Pipedream, each step adds a fractional surcharge (Runs × (1 + 0.25 × Steps)). Once real automations include data cleaning, enrichment, conditional branches, and audit logs, a seemingly simple business process silently multiplies its bill by 6x to 20x.",
+        "All figures below reflect FlowPintail's live pricing capture verified on 2026-12-20. This guide is intended strictly for internal budgeting, capacity modeling, and software evaluation. It does not constitute legal, tax, medical, accounting, or HIPAA compliance advice. Always verify current billing rules, overage clauses, and contract terms directly on vendor checkout pages before making annual commitments."
+      ],
+      "bullets": [
+        "Per-task formula: Billed Units = Runs × Action Steps × (1 + Loop Fan-Out) × (1 + Retry Rate).",
+        "Per-execution formula: Billed Runs = Runs × (1 + Retry Rate); step count inside the workflow stays $0 extra.",
+        "Pipedream credit formula (catalog rule): Credits = ceil(Runs × (1 + 0.25 × Steps)).",
+        "Latenode compute formula (catalog rule): CPU Seconds = Runs × Steps × 0.4s, with 10,000 CPU-s free each month."
+      ]
+    },
+    {
+      "heading": "Anatomy of a Real 10-Step Business Workflow",
+      "paragraphs": [
+        "Stakeholders routinely describe an order-to-fulfillment or lead-to-CRM flow as a single automation. When engineers open the editor and add the steps required for production reliability, that single workflow almost always expands to eight to twelve distinct nodes.",
+        "Consider a typical B2B inbound lead automation processing 10,000 submissions per month. Step 1 validates the form payload. Step 2 normalizes phone numbers and country codes. Step 3 queries the CRM to prevent duplicate contacts. Step 4 calls an enrichment API to append company size. Step 5 checks routing rules by territory. Step 6 creates or updates the CRM contact. Step 7 generates a CRM deal or task for the assigned rep. Step 8 posts a formatted summary to Slack. Step 9 sends an acknowledgment email. Step 10 writes a timestamped audit row to a spreadsheet or database.",
+        "On a per-execution platform like n8n Cloud, running that entire sequence 10,000 times uses exactly 10,000 executions—fitting cleanly inside the $50/month Pro tier (annual billing, 17% discount, unlimited steps and users). On a 1-to-1 per-task platform, the same 10,000 submissions generate 100,000 action tasks (90,000 to 100,000 depending on whether the trigger and filter steps count as free or billable). That 10x multiplier explains why teams outgrow starter task plans in weeks instead of years."
+      ],
+      "bullets": [
+        "Always count housekeeping steps: formatting dates, splitting strings, looking up IDs, and writing audit rows.",
+        "Error-handling branches and Slack alert nodes protect revenue but can add billable steps on task-metered tools.",
+        "Avoid deleting deduplication or logging steps solely to keep a per-task plan under its monthly ceiling; the resulting dirty CRM data usually costs far more."
+      ]
+    },
+    {
+      "heading": "Exact Cost Divergence at 10,000 Monthly Runs (1 Step vs 10 Steps)",
+      "paragraphs": [
+        "Holding monthly runs constant at 10,000 while expanding step count from 1 to 3, 5, and 10 isolates the pure step-multiplier penalty across verified vendors. At 10,000 runs × 1 step (10,000 total actions), buyers have broad affordable choices: Activepieces Plus costs $20/mo flat (10,000 credits, 5 users), Integrately Pro costs $39/mo annual (10,000 tasks), Whalesync costs $20/mo (up to 20,000 credits), viaSocket costs $19/mo (100,000 tool-call pass), IFTTT Plus costs $5.49/mo annual (20,000 credits), n8n Cloud Pro costs $50/mo annual (10,000 executions), Inngest Free costs $0 (up to 50,000 executions), and Latenode stays at $0 (4,000 CPU seconds fits inside the 10,000 free CPU-s allowance).",
+        "Now increase the workflow from 1 step to 10 steps while keeping the exact same 10,000 runs. Total step actions climb to 100,000. Zapier (verified up to 2,000 tasks on $69/mo Team) and Albato (verified up to 5,000 transactions on $65/mo Pro) have already exceeded their catalog-verified ceilings well before 10,000 runs—buyers must fetch live high-tier slider quotes directly rather than extrapolating entry prices. Integrately Growth caps at 30,000 tasks ($99/mo annual), so 100,000 tasks pushes buyers into custom or higher unverified quotes.",
+        "Activepieces shows a critical overage inflection once monthly usage crosses its 50,000-credit Team tier ($200/mo flat). Under FlowPintail's catalog formula (Plus $20/mo base + 90,000 overage credits at $0.007/credit = $650/mo monthly list), two free annual months yield an effective $541.67/mo. If Activepieces confirms in writing that Team's $200/mo base applies with overage billed only above 50,000 credits, 100,000 credits would drop to $550/mo monthly list ($458.33/mo annualized with two months free). Meanwhile, Pipedream Startup climbs from $129/mo (12,500 credits at 1 step) to $399/mo (35,000 credits at 10 steps: $99 base + 25,000 extra × $0.012). Flow XO climbs from $35/mo to $65/mo, Whalesync rises from $20/mo to $100/mo, and Axiom.ai shifts from $50/mo (8.3 hrs) to $150/mo (83.3 hrs). By contrast, n8n Cloud Pro stays locked at $50/mo, Inngest Free stays at $0, viaSocket stays at $19/mo (100,000 tool calls), IFTTT Pro stays at $13.99/mo annual (100,000 credits), and Latenode rises only from $0 to $3.60/mo (assuming lightweight 0.4s steps)."
+      ],
+      "bullets": [
+        "Between 1 step and 10 steps at 10,000 runs, n8n Pro holds flat at $50/mo while Pipedream moves from $129/mo to $399/mo (+209%).",
+        "Check Activepieces overage baselines in writing: Plus ($20) + 90k × $0.007 differs from Team ($200) + 50k × $0.007 by $100/mo on monthly billing.",
+        "Always note Latenode's modeling caveat: 0.4 CPU seconds assumes light API payloads; heavy JSON transforms or headless browsers multiply runtime cost."
+      ]
+    },
+    {
+      "heading": "Hidden Multipliers: Loops, Fan-Out Batches, Retries, and Polling",
+      "paragraphs": [
+        "Even teams who count visible nodes on the canvas often miss three hidden multipliers that inflate invoices after launch: item-level loops, branch fan-out, and automated retries. Every single one pushes real billed tasks higher than the naive Runs × Visible Nodes estimate.",
+        "Take a mid-size e-commerce store running 2,000 order-sync workflows per month with 6 standard steps (12,000 baseline tasks). Now suppose 1 in 4 orders is a wholesale cart averaging 30 line items, and the workflow loops through each SKU to update warehouse inventory and write an ERP line. Those 500 wholesale runs execute 30 extra loop iterations each—adding 15,000 extra loop tasks if the loop body performs 1 billed step, or 30,000 extra tasks if it performs 2 steps (jumping total volume from 12,000 to 42,000 tasks). On a per-execution platform, looping inside the same run can stay 1 execution (subject to platform timeout, memory, and fair-use limits), whereas a per-task platform charges every single iteration.",
+        "Automated retries and polling noise compound the damage. If a flaky third-party API fails 5% of calls and retries 3 times before succeeding or halting, failed attempts can add roughly 15% overhead when a vendor bills retry attempts or partial runs. Worse, a 1-minute scheduled polling trigger checking an empty inbox or spreadsheet generates roughly 43,200 checks per month (60 × 24 × 30). Even if only 1% of checks return new records, execution-billed tools must confirm whether empty polls consume runs—making instant webhooks or dedicated queues like Hookdeck ($0 for 10,000 events, $39+/mo Team) dramatically cleaner."
+      ],
+      "bullets": [
+        "Multiply batch items before choosing a tool: 500 nightly invoices × 30 line items = 15,000 extra billed steps per month.",
+        "Confirm whether vendors charge for failed action steps, manual replays, and error-handler paths.",
+        "Replace 1-minute polling triggers with native webhooks whenever the source app supports webhook delivery.",
+        "Set hard alert thresholds at 60%, 80%, and 95% of monthly task or execution quotas to catch runaway loops within hours."
+      ]
+    },
+    {
+      "heading": "Where Per-Task and Flat Credit Plans Actually Win",
+      "paragraphs": [
+        "Step multipliers do not make per-task platforms universally worse. For low-volume, short workflows operated by non-technical staff, per-task and low-cost credit tiers frequently deliver lower total cost once engineering labor and onboarding speed are priced honestly.",
+        "Look at a solo founder or lean department running 500 workflows × 3 steps per month (1,500 tasks total). IFTTT Starter covers 5,000 credits for $3.49/mo annual ($4.99 monthly). Integrately Starter covers 2,000 tasks for $19.99/mo annual. Activepieces Plus gives 10,000 credits and 5 users for $20/mo flat. Whalesync handles 1,500 record credits inside its $20/mo tier (up to 20,000 credits). Zapier Team includes 25 seats and 2,000 tasks at $69/mo annual (or Professional handles up to 750 tasks at $19.99/mo). At that volume, paying $20/mo for n8n Cloud Starter still makes sense if workflows will grow soon, yet paying an engineer five extra hours to self-host and patch a Docker server rarely beats a $20/mo managed plan.",
+        "Flat tool-call passes and specialized sync tools also break the stereotype. viaSocket charges $0.25 per 1,000 tool calls—meaning even 600,000 monthly calls cost $99/mo on its $150 pass—making it dramatically cheaper than classic task ladders when its connector library covers your stack. Similarly, Hookdeck ($39+/mo Team) and Svix ($20/mo + $0.0001/msg) outperform general automation suites on pure high-volume webhook routing because you avoid paying workflow-platform markups for simple message fan-out."
+      ],
+      "bullets": [
+        "Under 2,000 total tasks/month: convenience, native connectors, and setup speed beat shaving $10 to $15 off licenses.",
+        "Single-step or two-step syncs across niche apps: verify whether Zapier's 10,000+ app catalog eliminates custom API engineering hours.",
+        "Include internal labor in comparisons: 10 hours of developer time at $100/hr equals 20 months of n8n Cloud Pro ($50/mo)."
+      ]
+    },
+    {
+      "heading": "Verified Benchmark Gaps: Make, Pabbly Connect, Relay.app, and Zoho Flow",
+      "paragraphs": [
+        "Buyers comparing task versus execution math routinely ask where Make, Pabbly Connect, Relay.app, and Zoho Flow land on the scaling curve. Honest procurement requires reporting what was actually verified rather than recycling unverified blog tables.",
+        "During FlowPintail's 2026-12-20 automated capture, Make's pricing page returned HTTP 403, Pabbly Connect loaded recurring and lifetime options dynamically, Relay.app's pricing URL returned HTTP 404, and Zoho Flow loaded local USD pricing through client-side scripts. Accordingly, none of those four tools appear with numeric dollar rows in our benchmark tables below.",
+        "When you pull live quotes directly from those vendors in your browser, test the exact same 4 multiplier questions used in this guide: (1) does a router, filter, or formatter consume an operation/task? (2) does looping over an array of 50 items consume 1 unit or 50 units? (3) do failed retries and empty polling cycles decrement your quota? and (4) what is the exact overage rate or forced tier jump when volume doubles during a peak sales month?"
+      ],
+      "bullets": [
+        "Save timestamped screenshots of Make's operation calculator and confirm whether unused operations roll over or expire monthly.",
+        "For Pabbly Connect lifetime or recurring tiers, verify whether internal helper steps (filters, formatters, routers) are exempt from task deductions.",
+        "For Relay.app human-in-the-loop approvals, check how approval pauses and AI assistant steps are metered relative to standard actions.",
+        "For Zoho Flow, capture USD local quotes and confirm connector caps across Zoho vs third-party apps."
+      ]
+    },
+    {
+      "heading": "Pre-Purchase Step-Multiplier Audit Protocol",
+      "paragraphs": [
+        "Before committing to an annual contract on any automation platform, run a structured 30-day metering audit on your top five workflows. Export real run logs rather than guessing average volume from memory. Count peak-week bursts separately from monthly averages because SaaS tiers bill on peak-month usage or hard-throttle queues once you hit 100% of quota.",
+        "Second, calculate both today's volume and your 12-month growth volume under a 1.5x to 2x step-bloat assumption. Workflows rarely stay static: marketing asks for one more Slack alert, finance asks for an invoice copy in cloud storage, and compliance asks for an audit log row. A tool that looks affordable at 2,000 × 3 steps (6,000 tasks) can blow past budget thresholds once growth hits 6,000 × 7 steps (42,000 tasks).",
+        "Finally, check licensing boundaries alongside pricing math. Remember that n8n's self-hosted codebase (214,744 GitHub stars) runs under the Sustainable Use License rather than MIT or Apache-2.0, while Activepieces offers an MIT core + EE (26,212 stars). Always document assumptions as internal planning estimates and obtain legal, tax, or compliance sign-off independently before regulated deployments."
+      ],
+      "bullets": [
+        "Audit your 5 heaviest workflows over the past 30 days, recording runs, average nodes, max array loop size, and retry percentage.",
+        "Model a peak-season month (e.g., Black Friday, quarter-end close, annual renewals) separately from baseline months.",
+        "Verify whether overage auto-bills, pauses workflows silently, or requires an immediate annual upgrade.",
+        "Keep a fallback export plan: document API keys, webhook endpoints, and mapping schemas outside the vendor UI."
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "title": "Exact Billing Formulas Across Verified Automation Platforms (2026-12-20)",
+      "headers": ["Platform / Group", "Billing Unit", "Catalog Pricing Formula", "Step Multiplier Sensitivity", "Main Hidden Amplifier"],
+      "rows": [
+        ["Zapier / Integrately / Albato", "Task / transaction", "Runs × Effective Steps (tiered caps)", "High (1:1 linear with steps)", "Loops, enrichment, and formatting nodes"],
+        ["Activepieces", "Flat credits + overage", "Runs × Steps; $20 (10k), $200 (50k), $0.007/extra*", "High (1:1 with billed steps)", "Confirm Plus vs Team overage threshold"],
+        ["n8n Cloud", "Execution (run)", "Runs only; Starter $20 (2.5k), Pro $50 (10k), Bus. $800 (40k)", "None (unlimited steps & users)", "Empty polling & Business tier jump (16×)"],
+        ["Inngest", "Execution (run)", "Runs only; Free $0 (50k), Pro $99 (1M), Bus. $499 (10M)", "None on step count", "Seat caps & event fan-out design"],
+        ["Pipedream Startup", "Hybrid credits", "ceil(Runs × (1 + 0.25 × Steps)); $99/mo + $0.012/extra", "Moderate (0.25 cr per step)", "Heavy step counts at 20k+ runs"],
+        ["Latenode", "CPU seconds", "max(0, Runs × Steps × 0.4s − 10k) × $0.00012", "Moderate (scaled by runtime)", "Slow APIs or heavy parsing >0.4s/step"],
+        ["viaSocket", "Tool calls", "$0.25 per 1,000 calls ($19=100k, $99=600k)", "Linear, low unit rate", "High-frequency loop calls"],
+        ["Whalesync", "Record credits", "$20/mo (20k) + $1 per extra 1,000 credits", "Linear with synced records", "Bulk backfills & frequent two-way updates"],
+        ["Flow XO", "Interactions", "$25/mo (5k) + $10/mo per 25k extra pack", "Step-tiered packs", "Active flow cap (15 on Standard)"],
+        ["Axiom.ai", "Runtime hours", "(Runs × Steps × 3s) / 3600 vs 5/30/100/250h tiers", "High (time-sensitive)", "Slow page loads & browser retries"],
+        ["Svix", "Attempted msg", "$20/mo + $0.0001/msg (above 1k free runs)", "None (delivery-based)", "Retry bursts on failing webhook targets"]
+      ]
+    },
+    {
+      "title": "Fixed 10,000 Monthly Runs: Cost as Workflow Depth Grows (Annual Billing, USD)",
+      "headers": ["Platform", "1 Step (10k tasks)", "3 Steps (30k tasks)", "5 Steps (50k tasks)", "10 Steps (100k tasks)"],
+      "rows": [
+        ["n8n Cloud", "$50.00 (Pro)", "$50.00 (Pro)", "$50.00 (Pro)", "$50.00 (Pro)"],
+        ["Inngest", "$0.00 (Free)", "$0.00 (Free)", "$0.00 (Free)", "$0.00 (Free)"],
+        ["viaSocket", "$19.00 (100k pass)", "$19.00 (100k pass)", "$19.00 (100k pass)", "$19.00 (100k pass)"],
+        ["IFTTT", "$5.49 (Plus)", "$13.99 (Pro)", "$13.99 (Pro)", "$13.99 (Pro)"],
+        ["Latenode (est. 0.4s/step)", "$0.00 (4k CPU-s)", "$0.24 (12k CPU-s)", "$1.20 (20k CPU-s)", "$3.60 (40k CPU-s)"],
+        ["Whalesync", "$20.00 (20k incl.)", "$30.00 (+10 packs)", "$50.00 (+30 packs)", "$100.00 (+80 packs)"],
+        ["Flow XO", "$35.00 (Base+1p)", "$35.00 (Base+1p)", "$45.00 (Base+2p)", "$65.00 (Base+4p)"],
+        ["Axiom.ai (est. 3s/step)", "$50.00 (8.3 hrs)", "$50.00 (25.0 hrs)", "$150.00 (41.7 hrs)", "$150.00 (83.3 hrs)"],
+        ["Pipedream Startup", "$129.00 (12.5k cr)", "$189.00 (17.5k cr)", "$249.00 (22.5k cr)", "$399.00 (35k cr)"],
+        ["Activepieces*", "$20.00 (Plus)", "$200.00 (Team)", "$200.00 (Team)", "$541.67 (Plus+ovg ann.)*"],
+        ["Integrately", "$39.00 (Pro)", "$99.00 (Growth)", "Quote (>30k cap)", "Quote (>30k cap)"],
+        ["Zapier", "Quote (>2k cap)", "Quote (>2k cap)", "Quote (>2k cap)", "Quote (>2k cap)"],
+        ["Albato", "Quote (>5k cap)", "Quote (>5k cap)", "Quote (>5k cap)", "Quote (>5k cap)"]
+      ]
+    },
+    {
+      "title": "Six Real-World Workload Benchmarks (Monthly USD, Annual Billing Basis)",
+      "headers": ["Platform", "500×3 (1.5k)", "2k×6 (12k)", "5k×6 (30k)", "10k×10 (100k)", "20k×5 (100k)", "40k×15 (600k)"],
+      "rows": [
+        ["n8n Cloud", "$20.00", "$20.00", "$50.00", "$50.00", "$800.00", "$800.00"],
+        ["Inngest", "$0.00", "$0.00", "$0.00", "$0.00", "$0.00", "$0.00"],
+        ["Val Town", "$0.00", "$0.00", "$21.00", "$21.00", "$21.00", "$21.00"],
+        ["viaSocket", "$0.00", "$19.00", "$19.00", "$19.00", "$19.00", "$99.00"],
+        ["IFTTT", "$3.49", "$5.49", "$13.99", "$13.99", "$13.99", "Quote (>100k)"],
+        ["Latenode (0.4s/step)", "$0.00", "$0.00", "$0.24", "$3.60", "$3.60", "$27.60"],
+        ["Flow XO", "$25.00", "$35.00", "$35.00", "$65.00", "$65.00", "$265.00"],
+        ["Whalesync", "$20.00", "$20.00", "$30.00", "$100.00", "$100.00", "$600.00"],
+        ["Axiom.ai (3s/step)", "$15.00", "$50.00", "$50.00", "$150.00", "$150.00", "Quote (>250h)"],
+        ["Pipedream Startup", "$99.00", "$99.00", "$129.00", "$399.00", "$519.00", "$2,259.00"],
+        ["Activepieces*", "$20.00", "$200.00", "$200.00", "$541.67*", "$541.67*", "$3,458.33*"],
+        ["Integrately", "$19.99", "$99.00", "$99.00", "Quote (>30k)", "Quote (>30k)", "Quote (>30k)"],
+        ["Zapier", "$69.00", "Quote (>2k)", "Quote (>2k)", "Quote (>2k)", "Quote (>2k)", "Quote (>2k)"]
+      ]
+    },
+    {
+      "title": "Hidden Multiplier Stress Test (Baseline: 2,000 Runs × 6 Steps = 12,000 Tasks)",
+      "headers": ["Operational Factor Added", "Extra Volume Formula", "New Task Total", "New Run Total", "Impact on Per-Task vs Per-Execution"],
+      "rows": [
+        ["Baseline (clean linear flow)", "None", "12,000 tasks", "2,000 runs", "n8n Starter $20; Integrately Growth $99; Activepieces Team $200"],
+        ["+ 5% API errors, 3 retries each", "2,000 × 0.05 × 3 = +300 retries (+15% if billed)", "13,800 tasks", "2,300 runs", "Still within n8n Starter (2.5k); +1,800 extra tasks on step plans"],
+        ["+ 20% orders branch to 4 extra steps", "400 × 4 = +1,600 branch tasks", "13,600 tasks", "2,000 runs", "Zero extra runs on n8n; pushes task quotas closer to caps"],
+        ["+ 500 wholesale orders loop 30 items (2 steps/item)", "500 × 30 × 2 = +30,000 loop tasks", "42,000 tasks", "2,000 runs", "3.5× task jump! Blows past Integrately 30k cap; n8n stays $20 (2.5k runs)"],
+        ["+ Combined loop + branches + retries", "12,000 + 30,000 + 1,600 + 1,800", "45,400 tasks", "2,300 runs", "Activepieces hits 50k Team ceiling; n8n Starter still covers 2,300/2,500 runs"]
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why does Zapier show 'Quote (>2k)' in the scaling tables above 2,000 tasks?",
+      "answer": "FlowPintail's verified capture from 2026-12-20 covers Zapier Free ($0, 100 tasks), Professional ($19.99/mo annual, 750 tasks), and Team ($69/mo annual, 2,000 tasks, 25 users). Higher slider tiers vary by plan and billing policy, so we never invent extrapolated Zapier pricing above 2,000 tasks. Check live slider quotes directly on zapier.com/pricing."
+    },
+    {
+      "question": "Why does Activepieces show $541.67/mo at 100,000 tasks instead of $458.33/mo?",
+      "answer": "Activepieces lists Plus at $20/mo (10,000 credits), Team at $200/mo (50,000 credits), overage at $0.007/credit, and two months free on annual billing. FlowPintail's catalog models overage above Plus: ($20 + 90,000 × $0.007) × 10/12 = $541.67/mo annualized ($650/mo list). If Activepieces confirms Team's $200 base with overage starting only after 50,000 credits, 100k credits would be $550/mo list ($458.33/mo annualized)."
+    },
+    {
+      "question": "Does n8n's 'unlimited steps' mean a 50-item loop never hits any limit?",
+      "answer": "Unlimited steps means n8n Cloud does not bill per node inside an execution. Practical guardrails still apply: memory limits, execution timeouts, API rate limits on external apps, and concurrency ceilings on your tier (Starter 2,500 runs, Pro 10,000 runs, Business 40,000 runs). Self-hosting removes Cloud run caps, though the codebase uses the Sustainable Use License (214,744 GitHub stars), not MIT or Apache-2.0."
+    },
+    {
+      "question": "Notice 20k×5 and 10k×10 both equal 100,000 tasks—why did n8n jump from $50 to $800?",
+      "answer": "Because n8n Cloud bills strictly on executions, not total tasks. Ten thousand runs of 10 steps stay on Pro ($50/mo, 10,000-run cap), whereas twenty thousand runs of 5 steps exceed the 10,000-run ceiling and jump into Business ($800/mo, 40,000-run cap)—a 16x price step for 4x more executions."
+    },
+    {
+      "question": "How do Inngest and Val Town stay so inexpensive at 100k to 600k task equivalents?",
+      "answer": "Both are developer-oriented platforms billed on executions or daily run allowances rather than UI step counts. Inngest Free covers 50,000 executions ($0, 5 seats) and Pro covers 1 million executions ($99/mo). Val Town Pro ($21/mo annual) covers up to 50,000 runs in catalog modeling. Trade-off: both require engineering skills to write and deploy code rather than dragging pre-built no-code widgets."
+    },
+    {
+      "question": "Do filters, routers, and formatters always count as paid tasks?",
+      "answer": "Rules vary by vendor and plan tier—for example, some platforms exempt built-in filters or formatters on certain plans while counting branching actions, loops, or helper modules on others. Test one sample workflow with a filter, formatter, and 10-item loop, then inspect the billing usage counter before deploying at scale."
+    },
+    {
+      "question": "Can I use these multiplier benchmarks as legal, tax, or HIPAA compliance guidance?",
+      "answer": "No. Every formula, table, and estimate in this guide is for internal software budgeting, procurement comparisons, and technical planning only. It does not constitute legal, tax, medical, accounting, or HIPAA compliance advice. Obtain formal vendor security reviews and qualified legal advice for regulated data."
+    }
+  ],
+  "sources": [
+    { "label": "Zapier Pricing (checked 2026-12-20)", "url": "https://zapier.com/pricing" },
+    { "label": "n8n Cloud & Self-Hosted Pricing", "url": "https://n8n.io/pricing/" },
+    { "label": "Activepieces Pricing", "url": "https://www.activepieces.com/pricing" },
+    { "label": "Pipedream Pricing", "url": "https://pipedream.com/pricing" },
+    { "label": "Integrately Pricing", "url": "https://integrately.com/pricing" },
+    { "label": "Albato Pricing", "url": "https://albato.com/pricing" },
+    { "label": "Latenode Pricing", "url": "https://latenode.com/pricing" },
+    { "label": "Inngest Pricing", "url": "https://www.inngest.com/pricing" },
+    { "label": "viaSocket Pricing", "url": "https://viasocket.com/pricing" },
+    { "label": "Whalesync Pricing", "url": "https://www.whalesync.com/pricing" },
+    { "label": "Flow XO Pricing", "url": "https://flowxo.com/pricing/" },
+    { "label": "IFTTT Plans", "url": "https://ifttt.com/plans" },
+    { "label": "Axiom.ai Pricing", "url": "https://axiom.ai/pricing" },
+    { "label": "Val Town Pricing", "url": "https://www.val.town/pricing" },
+    { "label": "Hookdeck Pricing", "url": "https://hookdeck.com/pricing" },
+    { "label": "Svix Pricing", "url": "https://www.svix.com/pricing/" }
+  ]
+}

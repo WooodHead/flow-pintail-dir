@@ -1,0 +1,986 @@
+{
+  "relay-app": {
+    "logo": "/media/items/logos/relay-app.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/relay-app.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "make": {
+    "logo": "/media/items/logos/make.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/make.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "albato": {
+    "logo": "/media/items/logos/albato.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/albato.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "zapier": {
+    "logo": "/media/items/logos/zapier.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/zapier.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "integrately": {
+    "logo": "/media/items/logos/integrately.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/integrately.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "pabbly-connect": {
+    "logo": "/media/items/logos/pabbly-connect.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/pabbly-connect.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "ifttt": {
+    "logo": "/media/items/logos/ifttt.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/ifttt.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "via-socket": {
+    "logo": "/media/items/logos/via-socket.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/via-socket.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "boost-space": {
+    "logo": "/media/items/logos/boost-space.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/boost-space.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "latenode": {
+    "logo": "/media/items/logos/latenode.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/latenode.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "keragon": {
+    "logo": "/media/items/logos/keragon.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/keragon.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "zoho-flow": {
+    "logo": "/media/items/logos/zoho-flow.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/zoho-flow.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "konnectzit": {
+    "logo": "/media/items/logos/konnectzit.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/konnectzit.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "integrify": {
+    "logo": "/media/items/logos/integrify.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/integrify.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "leadsbridge": {
+    "logo": "/media/items/logos/leadsbridge.png",
+    "logoSource": "google-favicon",
+    "preview": "/media/items/previews/leadsbridge.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "power-automate": {
+    "logo": "/media/items/logos/power-automate.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/power-automate.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "zapier-clone-workload": {
+    "logo": "/media/items/logos/zapier-clone-workload.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/zapier-clone-workload.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "make-alt-ply": {
+    "logo": "/media/items/logos/make-alt-ply.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/make-alt-ply.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "flowxo": {
+    "logo": "/media/items/logos/flowxo.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/flowxo.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "integrator-io-elastic": {
+    "logo": "/media/items/logos/integrator-io-elastic.png",
+    "logoSource": "google-favicon",
+    "preview": "/media/items/previews/integrator-io-elastic.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "apiway": {
+    "logo": "/media/items/logos/apiway.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/apiway.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "n8n": {
+    "logo": "/media/items/logos/n8n.png",
+    "logoSource": "google-favicon",
+    "preview": "/media/items/previews/n8n.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "activepieces": {
+    "logo": "/media/items/logos/activepieces.png",
+    "logoSource": "google-favicon",
+    "preview": "/media/items/previews/activepieces.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "huginn": {
+    "logo": "/media/items/logos/huginn.png",
+    "logoSource": "github-avatar",
+    "preview": "/media/items/previews/huginn.jpg",
+    "previewSource": "github-og"
+  },
+  "windmill": {
+    "logo": "/media/items/logos/windmill.png",
+    "logoSource": "google-favicon",
+    "preview": "/media/items/previews/windmill.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "node-red": {
+    "logo": "/media/items/logos/node-red.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/node-red.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "automatisch": {
+    "logo": "/media/items/logos/automatisch.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/automatisch.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "dify": {
+    "logo": "/media/items/logos/dify.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/dify.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "kestra": {
+    "logo": "/media/items/logos/kestra.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/kestra.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "langflow": {
+    "logo": "/media/items/logos/langflow.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/langflow.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "temporal": {
+    "logo": "/media/items/logos/temporal.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/temporal.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "inngest": {
+    "logo": "/media/items/logos/inngest.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/inngest.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "trigger-dev": {
+    "logo": "/media/items/logos/trigger-dev.png",
+    "logoSource": "google-favicon",
+    "preview": "/media/items/previews/trigger-dev.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "hatchet": {
+    "logo": "/media/items/logos/hatchet.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/hatchet.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "airflow": {
+    "logo": "/media/items/logos/airflow.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/airflow.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "sim-studio": {
+    "logo": "/media/items/logos/sim-studio.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/sim-studio.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "dagster": {
+    "logo": "/media/items/logos/dagster.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/dagster.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "mage": {
+    "logo": "/media/items/logos/mage.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/mage.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "prefect": {
+    "logo": "/media/items/logos/prefect.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/prefect.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "changedetection": {
+    "logo": "/media/items/logos/changedetection.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/changedetection.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "val-town": {
+    "logo": "/media/items/logos/val-town.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/val-town.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "bruin": {
+    "logo": "/media/items/logos/bruin.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/bruin.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "conductor": {
+    "logo": "/media/items/logos/conductor.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/conductor.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "pipedream": {
+    "logo": "/media/items/logos/pipedream.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/pipedream.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "windmill-flow": {
+    "logo": "/media/items/logos/windmill-flow.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/windmill-flow.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "retool": {
+    "logo": "/media/items/logos/retool.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/retool.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "budibase": {
+    "logo": "/media/items/logos/budibase.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/budibase.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "appsmith": {
+    "logo": "/media/items/logos/appsmith.png",
+    "logoSource": "google-favicon",
+    "preview": "/media/items/previews/appsmith.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "tooljet": {
+    "logo": "/media/items/logos/tooljet.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/tooljet.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "napkin": {
+    "logo": "/media/items/logos/napkin.png",
+    "logoSource": "google-favicon",
+    "preview": "/media/items/previews/napkin.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "deno-deploy": {
+    "logo": "/media/items/logos/deno-deploy.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/deno-deploy.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "render-cron": {
+    "logo": "/media/items/logos/render-cron.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/render-cron.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "modal": {
+    "logo": "/media/items/logos/modal.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/modal.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "cron-job-org": {
+    "logo": "/media/items/logos/cron-job-org.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/cron-job-org.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "healthchecks-io": {
+    "logo": "/media/items/logos/healthchecks-io.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/healthchecks-io.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "gumloop": {
+    "logo": "/media/items/logos/gumloop.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/gumloop.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "lindy": {
+    "logo": "/media/items/logos/lindy.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/lindy.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "mindstudio": {
+    "logo": "/media/items/logos/mindstudio.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/mindstudio.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "stack-ai": {
+    "logo": "/media/items/logos/stack-ai.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/stack-ai.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "relevance-ai": {
+    "logo": "/media/items/logos/relevance-ai.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/relevance-ai.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "vector-shift": {
+    "logo": "/media/items/logos/vector-shift.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/vector-shift.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "wordware": {
+    "logo": "/media/items/logos/wordware.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/wordware.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "vellum": {
+    "logo": "/media/items/logos/vellum.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/vellum.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "rivet-ai": {
+    "logo": "/media/items/logos/rivet-ai.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/rivet-ai.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "voiceflow": {
+    "logo": "/media/items/logos/voiceflow.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/voiceflow.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "dust": {
+    "logo": "/media/items/logos/dust.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/dust.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "coze": {
+    "logo": "/media/items/logos/coze.png",
+    "logoSource": "site-icon",
+    "preview": null,
+    "previewSource": "none"
+  },
+  "crewai": {
+    "logo": "/media/items/logos/crewai.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/crewai.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "agentops": {
+    "logo": "/media/items/logos/agentops.png",
+    "logoSource": "google-favicon",
+    "preview": "/media/items/previews/agentops.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "botpress": {
+    "logo": "/media/items/logos/botpress.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/botpress.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "langgraph": {
+    "logo": "/media/items/logos/langgraph.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/langgraph.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "fixie": {
+    "logo": "/media/items/logos/fixie.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/fixie.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "scout-os": {
+    "logo": "/media/items/logos/scout-os.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/scout-os.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "n8n-ai-copy": {
+    "logo": "/media/items/logos/n8n-ai-copy.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/n8n-ai-copy.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "workato": {
+    "logo": "/media/items/logos/workato.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/workato.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "tray-ai": {
+    "logo": "/media/items/logos/tray-ai.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/tray-ai.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "celigo": {
+    "logo": "/media/items/logos/celigo.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/celigo.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "snaplogic": {
+    "logo": "/media/items/logos/snaplogic.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/snaplogic.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "boomi": {
+    "logo": "/media/items/logos/boomi.png",
+    "logoSource": "google-favicon",
+    "preview": "/media/items/previews/boomi.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "jitterbit": {
+    "logo": "/media/items/logos/jitterbit.png",
+    "logoSource": "google-favicon",
+    "preview": "/media/items/previews/jitterbit.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "informatica": {
+    "logo": "/media/items/logos/informatica.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/informatica.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "talend": {
+    "logo": "/media/items/logos/talend.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/talend.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "alumio": {
+    "logo": "/media/items/logos/alumio.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/alumio.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "oracle-oic": {
+    "logo": "/media/items/logos/oracle-oic.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/oracle-oic.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "mulesoft": {
+    "logo": "/media/items/logos/mulesoft.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/mulesoft.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "flowgear": {
+    "logo": "/media/items/logos/flowgear.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/flowgear.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "unito": {
+    "logo": "/media/items/logos/unito.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/unito.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "torq": {
+    "logo": "/media/items/logos/torq.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/torq.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "tines": {
+    "logo": "/media/items/logos/tines.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/tines.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "ibm-app-connect": {
+    "logo": "/media/items/logos/ibm-app-connect.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/ibm-app-connect.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "exalate": {
+    "logo": "/media/items/logos/exalate.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/exalate.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "paragon": {
+    "logo": "/media/items/logos/paragon.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/paragon.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "cyclr": {
+    "logo": "/media/items/logos/cyclr.png",
+    "logoSource": "google-favicon",
+    "preview": "/media/items/previews/cyclr.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "shuffle": {
+    "logo": "/media/items/logos/shuffle.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/shuffle.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "merge-dev": {
+    "logo": "/media/items/logos/merge-dev.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/merge-dev.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "prismatic": {
+    "logo": "/media/items/logos/prismatic.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/prismatic.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "alloy": {
+    "logo": "/media/items/logos/alloy.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/alloy.jpg",
+    "previewSource": "og-image"
+  },
+  "kombo": {
+    "logo": "/media/items/logos/kombo.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/kombo.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "apideck": {
+    "logo": "/media/items/logos/apideck.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/apideck.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "unified-to": {
+    "logo": "/media/items/logos/unified-to.png",
+    "logoSource": "google-favicon",
+    "preview": "/media/items/previews/unified-to.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "finch": {
+    "logo": "/media/items/logos/finch.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/finch.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "vessel": {
+    "logo": "/media/items/logos/vessel.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/vessel.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "codat": {
+    "logo": "/media/items/logos/codat.png",
+    "logoSource": "google-favicon",
+    "preview": "/media/items/previews/codat.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "hotglue": {
+    "logo": "/media/items/logos/hotglue.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/hotglue.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "knit": {
+    "logo": "/media/items/logos/knit.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/knit.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "chift": {
+    "logo": "/media/items/logos/chift.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/chift.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "hookdeck": {
+    "logo": "/media/items/logos/hookdeck.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/hookdeck.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "deck": {
+    "logo": "/media/items/logos/deck.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/deck.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "svix": {
+    "logo": "/media/items/logos/svix.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/svix.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "convoy": {
+    "logo": "/media/items/logos/convoy.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/convoy.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "typedwebhook": {
+    "logo": "/media/items/logos/typedwebhook.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/typedwebhook.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "ngrok": {
+    "logo": "/media/items/logos/ngrok.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/ngrok.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "outpost": {
+    "logo": "/media/items/logos/outpost.png",
+    "logoSource": "github-avatar",
+    "preview": "/media/items/previews/outpost.jpg",
+    "previewSource": "github-og"
+  },
+  "zuplo": {
+    "logo": "/media/items/logos/zuplo.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/zuplo.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "posthook": {
+    "logo": "/media/items/logos/posthook.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/posthook.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "qstash": {
+    "logo": "/media/items/logos/qstash.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/qstash.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "webhook-site": {
+    "logo": "/media/items/logos/webhook-site.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/webhook-site.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "cloudflare-workflows": {
+    "logo": "/media/items/logos/cloudflare-workflows.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/cloudflare-workflows.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "seequel-eventbridge": {
+    "logo": "/media/items/logos/seequel-eventbridge.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/seequel-eventbridge.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "gcp-workflows": {
+    "logo": "/media/items/logos/gcp-workflows.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/gcp-workflows.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "parabola": {
+    "logo": "/media/items/logos/parabola.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/parabola.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "coupler-io": {
+    "logo": "/media/items/logos/coupler-io.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/coupler-io.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "whalesync": {
+    "logo": "/media/items/logos/whalesync.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/whalesync.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "stacksync": {
+    "logo": "/media/items/logos/stacksync.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/stacksync.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "coefficient": {
+    "logo": "/media/items/logos/coefficient.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/coefficient.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "polytomic": {
+    "logo": "/media/items/logos/polytomic.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/polytomic.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "hightouch": {
+    "logo": "/media/items/logos/hightouch.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/hightouch.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "estuary": {
+    "logo": "/media/items/logos/estuary.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/estuary.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "rudderstack": {
+    "logo": "/media/items/logos/rudderstack.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/rudderstack.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "portable": {
+    "logo": "/media/items/logos/portable.png",
+    "logoSource": "google-favicon",
+    "preview": "/media/items/previews/portable.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "airbyte": {
+    "logo": "/media/items/logos/airbyte.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/airbyte.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "census": {
+    "logo": "/media/items/logos/census.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/census.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "sheetgo": {
+    "logo": "/media/items/logos/sheetgo.png",
+    "logoSource": "google-favicon",
+    "preview": "/media/items/previews/sheetgo.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "supermetrics": {
+    "logo": "/media/items/logos/supermetrics.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/supermetrics.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "bardeen": {
+    "logo": "/media/items/logos/bardeen.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/bardeen.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "axiom-ai": {
+    "logo": "/media/items/logos/axiom-ai.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/axiom-ai.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "robocorp": {
+    "logo": null,
+    "logoSource": "blocked",
+    "preview": null,
+    "previewSource": "blocked"
+  },
+  "hevo": {
+    "logo": "/media/items/logos/hevo.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/hevo.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "funnel-io": {
+    "logo": "/media/items/logos/funnel-io.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/funnel-io.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "azure-logic-apps": {
+    "logo": "/media/items/logos/azure-logic-apps.png",
+    "logoSource": "google-favicon",
+    "preview": "/media/items/previews/azure-logic-apps.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "uipath": {
+    "logo": "/media/items/logos/uipath.png",
+    "logoSource": "google-favicon",
+    "preview": "/media/items/previews/uipath.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "automation-anywhere": {
+    "logo": "/media/items/logos/automation-anywhere.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/automation-anywhere.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "skyvern": {
+    "logo": null,
+    "logoSource": "blocked",
+    "preview": null,
+    "previewSource": "blocked"
+  },
+  "browserbase": {
+    "logo": "/media/items/logos/browserbase.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/browserbase.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "apify": {
+    "logo": "/media/items/logos/apify.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/apify.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "browse-ai": {
+    "logo": "/media/items/logos/browse-ai.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/browse-ai.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "harpa": {
+    "logo": "/media/items/logos/harpa.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/harpa.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "hexomatic": {
+    "logo": "/media/items/logos/hexomatic.png",
+    "logoSource": "google-favicon",
+    "preview": "/media/items/previews/hexomatic.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "wp-fusion": {
+    "logo": "/media/items/logos/wp-fusion.png",
+    "logoSource": "google-favicon",
+    "preview": "/media/items/previews/wp-fusion.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "thunderbit": {
+    "logo": "/media/items/logos/thunderbit.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/thunderbit.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "bit-flows": {
+    "logo": "/media/items/logos/bit-flows.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/bit-flows.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "uncanny-automator": {
+    "logo": "/media/items/logos/uncanny-automator.png",
+    "logoSource": "google-favicon",
+    "preview": "/media/items/previews/uncanny-automator.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "wp-webhooks": {
+    "logo": "/media/items/logos/wp-webhooks.png",
+    "logoSource": "google-favicon",
+    "preview": "/media/items/previews/wp-webhooks.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "flowmattic": {
+    "logo": "/media/items/logos/flowmattic.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/flowmattic.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "airtable": {
+    "logo": "/media/items/logos/airtable.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/airtable.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "coda": {
+    "logo": "/media/items/logos/coda.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/coda.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "glide": {
+    "logo": "/media/items/logos/glide.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/glide.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "paperform-flow": {
+    "logo": "/media/items/logos/paperform-flow.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/paperform-flow.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "tally-sync": {
+    "logo": "/media/items/logos/tally-sync.png",
+    "logoSource": "google-favicon",
+    "preview": "/media/items/previews/tally-sync.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "softr": {
+    "logo": "/media/items/logos/softr.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/softr.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "tallyfy": {
+    "logo": "/media/items/logos/tallyfy.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/tallyfy.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "pipefy": {
+    "logo": "/media/items/logos/pipefy.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/pipefy.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "process-street": {
+    "logo": "/media/items/logos/process-street.png",
+    "logoSource": "site-icon",
+    "preview": "/media/items/previews/process-street.jpg",
+    "previewSource": "live-screenshot"
+  },
+  "kissflow": {
+    "logo": "/media/items/logos/kissflow.png",
+    "logoSource": "google-favicon",
+    "preview": "/media/items/previews/kissflow.jpg",
+    "previewSource": "live-screenshot"
+  }
+}
