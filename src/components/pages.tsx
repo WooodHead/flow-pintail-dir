@@ -13,13 +13,27 @@ const FeedbackFormLazy = lazy(() => import("./feedback").then((m) => ({ default:
 export function PricingView({ locale, t }: { locale: SiteLocale; t: Messages }) {
   const { account, startGoogleSignIn, startCheckout } = useAccount();
   const [msg, setMsg] = useState("");
+  const [busyPlan, setBusyPlan] = useState<"pro" | "featured" | null>(null);
+
+  // 与线上账户目录保持一致：Pro $12 享 75 折 -> $9；Featured $29 享 7 折 -> $20.30
+  const proRegular = 12;
+  const proSale = "9";
+  const featuredRegular = 29;
+  const featuredSale = "20.30";
+  const allAccessUrl = `https://windseed.app/pricing?from=${PRODUCT_ID}`;
+
   useEffect(() => { trackEvent("pricing_view"); }, []);
 
-  // 免前置登录直接发起结账
-  async function buyPro() {
-    trackEvent("checkout_started", "pro");
-    const r = await startCheckout("pro");
-    if (!r.ok && r.error) setMsg(r.error);
+  // 免前置登录直接发起收银台结账
+  async function handleBuy(plan: "pro" | "featured") {
+    setMsg("");
+    setBusyPlan(plan);
+    trackEvent("checkout_started", plan);
+    const r = await startCheckout(plan);
+    if (!r.ok && r.error) {
+      setMsg(r.error);
+      setBusyPlan(null);
+    }
   }
 
   const zh = locale === "zh" || locale === "zh-tw";
@@ -30,8 +44,12 @@ export function PricingView({ locale, t }: { locale: SiteLocale; t: Messages }) 
       <p className="fp-lead">{t.pricingLead}</p>
       {/* 未登录用户保留次级 Google 登录入口，便于已购用户恢复权限 */}
       {!account.loggedIn && (
-        <div className="fp-notice" style={{ marginBottom: 20, maxWidth: 640, display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
-          <span>{zh ? "已有 Pro？使用 Google 登录恢复权限。" : "Already own Pro? Sign in with Google to restore access."}</span>
+        <section className="fp-signin-strip">
+          <span>
+            {zh
+              ? "已有 Pro？使用 Google 登录恢复下载权限；新买家可直接免登录结账。"
+              : "Already own Pro? Sign in with Google to restore access. New buyers can check out directly below."}
+          </span>
           <button
             type="button"
             className="fp-btn fp-btn-ghost fp-btn-sm"
@@ -39,40 +57,136 @@ export function PricingView({ locale, t }: { locale: SiteLocale; t: Messages }) 
           >
             {t.accountSignIn}
           </button>
-        </div>
+        </section>
       )}
       {msg && <p className="fp-notice" style={{ marginBottom: 18 }}>{msg}</p>}
 
       <div className="fp-pricing-grid">
         <div className="fp-card">
-          <h3>{t.freePlanTitle}</h3>
-          <div className="fp-price-val" style={{ fontSize: 32 }}>{t.freePlanPrice}</div>
+          <div className="fp-tier-head">
+            <h3>{t.freePlanTitle}</h3>
+          </div>
+          <div className="fp-price-row">
+            <div className="fp-price-val" style={{ fontSize: 34 }}>$0</div>
+          </div>
           <p>{t.freePlanDesc}</p>
-          <div style={{ marginTop: "auto", paddingTop: 10 }}>
+          <ul className="fp-plan-bullets">
+            <li>{zh ? "在线筛选全部 160 款自动化与 iPaaS 平台及 27 套实测计价模型" : "Browse all 160 automation platforms & 27 verified step-multiplier models"}</li>
+            <li>{zh ? "免费下载 10 款热门工具对比示例工作簿 (.xlsx)" : "10-tool editable Excel sample workbook (.xlsx)"}</li>
+            <li>{zh ? "免费提交标准厂商收录队列" : "Standard editorial directory submission queue"}</li>
+          </ul>
+          <div className="fp-plan-foot">
             <a className="fp-btn fp-btn-ghost" href="/api/export/sample">{t.exportSampleCta}</a>
           </div>
         </div>
-        <div className="fp-card">
-          <h3>{t.proPlanTitle}</h3>
-          <div className="fp-price-val" style={{ fontSize: 32 }}>{t.proPlanPrice}</div>
-          <p>{t.proPlanDesc}</p>
-          <div style={{ marginTop: "auto", paddingTop: 10 }}>
+
+        {/* Pro 套餐：$12 划线 -> $9（WELCOME25 自动套用 75 折） */}
+        <div className="fp-card fp-card-pro">
+          <div className="fp-tier-head">
+            <h3>{t.proPlanTitle}</h3>
+            <span className="fp-promo-pill">WELCOME25 · 25% OFF</span>
+          </div>
+          <div className="fp-price-row">
+            <div className="fp-price-val" style={{ fontSize: 34 }}>${proSale}</div>
+            <span className="fp-price-strike">${proRegular}</span>
+          </div>
+          <p>
+            {zh
+              ? "一次买断 · 自动套用 WELCOME25 · 免登录直达收银台"
+              : "One-time · WELCOME25 auto-applied · No sign-in needed before checkout"}
+          </p>
+          <ul className="fp-plan-bullets">
+            <li>{zh ? "完整 5 页可编辑 Excel 工作簿，内置 27 套实时 IF 计价公式" : "Full 5-sheet editable Excel workbook with 27 live IF pricing formulas"}</li>
+            <li>{zh ? "运行次数 × 步骤数扩展矩阵（500×3 至 40,000×10 步）" : "Runs × Steps cost matrix from 500×3 up to 40,000×10 steps"}</li>
+            <li>{zh ? "全库 160 款工作流与 iPaaS 平台数据 + 安全采购评分表" : "All 160 automation platforms plus iPaaS security procurement scorecard"}</li>
+            <li>{zh ? "云端保存自定义运行规模预算方案" : "Cloud-saved custom workflow run & step budget presets"}</li>
+          </ul>
+          <div className="fp-plan-foot">
             {account.active ? (
               <a className="fp-btn fp-btn-primary" href="/api/export/workbook">{t.exportFullCta}</a>
             ) : (
-              <button type="button" className="fp-btn fp-btn-primary" onClick={buyPro}>{t.proPlanCta}</button>
+              <button type="button" className="fp-btn fp-btn-primary" disabled={busyPlan === "pro"} onClick={() => handleBuy("pro")}>
+                {busyPlan === "pro"
+                  ? (zh ? "正在前往结账..." : "Opening checkout...")
+                  : (zh ? `买断 Pro 工作簿 ($${proSale})` : `Unlock Pro — $${proSale}`)}
+              </button>
             )}
+            <p className="fp-plan-guarantee">
+              {zh
+                ? "14 天全额退款保障 · 免登录直达结账"
+                : "14-day refund guarantee · No sign-in needed before checkout"}
+            </p>
           </div>
         </div>
+
+        {/* Featured 套餐：$29 划线 -> $20.30（FOUNDER30 自动套用 7 折） */}
         <div className="fp-card">
-          <h3>{t.featuredPlanTitle}</h3>
-          <div className="fp-price-val" style={{ fontSize: 32 }}>{t.featuredPlanPrice}</div>
-          <p>{t.featuredPlanDesc}</p>
-          <div style={{ marginTop: "auto", paddingTop: 10 }}>
-            <a className="fp-btn fp-btn-ghost" href={localizePath("/submit", locale)}>{t.featuredPlanCta}</a>
+          <div className="fp-tier-head">
+            <h3>{t.featuredPlanTitle}</h3>
+            <span className="fp-promo-pill">FOUNDER30 · 30% OFF</span>
+          </div>
+          <div className="fp-price-row">
+            <div className="fp-price-val" style={{ fontSize: 34 }}>${featuredSale}</div>
+            <span className="fp-price-strike">${featuredRegular}</span>
+          </div>
+          <p>
+            {zh
+              ? "一次买断 · 自动套用 FOUNDER30 · 免登录直接付款"
+              : "One-time · FOUNDER30 auto-applied · No sign-in needed before checkout"}
+          </p>
+          <ul className="fp-plan-bullets">
+            <li>{zh ? "48 小时人工加急审核并颁发官方核验标记" : "48-hour priority editorial review & verified vendor badge"}</li>
+            <li>{zh ? "目录与分类页优先精选曝光，直达运维与自动化采购团队" : "Featured directory & category placement for B2B ops buyers"}</li>
+            <li>{zh ? "永久官网直链与任务计费规则优先复核" : "Permanent official vendor link & priority pricing refresh"}</li>
+          </ul>
+          <div className="fp-plan-foot">
+            {account.featuredActive ? (
+              <a className="fp-btn fp-btn-ghost" href={localizePath("/submit", locale)}>
+                {zh ? "已购优先精选 · 提交产品" : "Featured Active · Submit Tool"}
+              </a>
+            ) : (
+              <button type="button" className="fp-btn fp-btn-ghost" disabled={busyPlan === "featured"} onClick={() => handleBuy("featured")}>
+                {busyPlan === "featured"
+                  ? (zh ? "正在前往结账..." : "Opening checkout...")
+                  : (zh ? `开通优先精选 ($${featuredSale})` : `Get Featured — $${featuredSale}`)}
+              </button>
+            )}
+            <p className="fp-plan-guarantee">
+              {zh
+                ? "14 天全额退款保障 · 48 小时 B2B 加急审核"
+                : "14-day refund guarantee · 48-hour priority B2B review"}
+            </p>
           </div>
         </div>
       </div>
+
+      {/* 无边框纯底色 WindSeed 全站会员横幅 */}
+      <section className="fp-allaccess">
+        <div className="fp-allaccess-copy">
+          <div className="fp-tier-head" style={{ justifyContent: "flex-start" }}>
+            <span style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--fp-accent)" }}>
+              {zh ? "WindSeed 全站通用会员" : "WindSeed All-Access Membership"}
+            </span>
+            <span className="fp-promo-pill" style={{ background: "var(--fp-surface)" }}>
+              {zh ? "省 57% · WELCOME25" : "Save 57% · WELCOME25"}
+            </span>
+          </div>
+          <h2>
+            {zh
+              ? "WindSeed All-Access Membership — $6.19/mo（年付结账套用 WELCOME25）"
+              : "WindSeed All-Access Membership — $6.19/mo billed yearly with WELCOME25"}
+          </h2>
+          <p>
+            {zh
+              ? "原价 $99/yr · 省 57% · 一次解锁 128 款总价值 $2,548 的 Pro 产品，包含 FlowPintail Pro 及全线比价目录与商务工具。"
+              : "$99/yr regular · Save 57% · unlocks 128 Pro products worth $2,548, including FlowPintail Pro and every WindSeed research directory."}
+          </p>
+        </div>
+        <a className="fp-btn fp-btn-primary" href={allAccessUrl} target="_blank" rel="noopener noreferrer">
+          {zh ? "查看全站会员 ($6.19/mo)" : "Get All-Access — $6.19/mo"}
+        </a>
+      </section>
+
       <p className="fp-notice" style={{ marginTop: 26 }}>{t.legalDisclaimer}</p>
     </main>
   );
@@ -84,12 +198,20 @@ export function ExportView({ locale, t }: { locale: SiteLocale; t: Messages }) {
   const [steps, setSteps] = useState(6);
   const [cycle, setCycle] = useState<"annual" | "monthly">("annual");
   const [msg, setMsg] = useState("");
+  const [busy, setBusy] = useState(false);
+  const zh = locale === "zh" || locale === "zh-tw";
+  const allAccessUrl = `https://windseed.app/pricing?from=${PRODUCT_ID}`;
 
   // 导出页免前置登录直接发起结账
   async function unlock() {
+    setMsg("");
+    setBusy(true);
     trackEvent("checkout_started", "pro");
     const r = await startCheckout("pro");
-    if (!r.ok && r.error) setMsg(r.error);
+    if (!r.ok && r.error) {
+      setMsg(r.error);
+      setBusy(false);
+    }
   }
 
   return (
@@ -118,13 +240,31 @@ export function ExportView({ locale, t }: { locale: SiteLocale; t: Messages }) {
         </label>
       </div>
 
+      {/* 导出页解锁区展示准确折后价 $12 -> $9、WELCOME25 与 14 天退款保障 */}
+      {!account.active && (
+        <div className="fp-price-row" style={{ marginBottom: 14 }}>
+          <span className="fp-promo-pill">WELCOME25 · 25% OFF</span>
+          <strong className="fp-price-val" style={{ fontSize: 26 }}>$9</strong>
+          <span className="fp-price-strike">$12</span>
+          <span style={{ fontSize: 13, color: "var(--fp-muted)" }}>
+            {zh
+              ? "一次买断 · 免登录直达结账 · 14 天全额退款保障"
+              : "One-time · No sign-in needed before checkout · 14-day refund guarantee"}
+          </span>
+        </div>
+      )}
+
       <div className="fp-hero-ctas" style={{ marginBottom: 22 }}>
         <a className="fp-btn fp-btn-ghost" href={`/api/export/sample?runs=${runs}&steps=${steps}&cycle=${cycle}`} onClick={() => trackEvent("sample_download")}>{t.exportSampleCta}</a>
         {account.active ? (
           <a className="fp-btn fp-btn-primary" href={`/api/export/workbook?runs=${runs}&steps=${steps}&cycle=${cycle}`} onClick={() => trackEvent("export_download")}>{t.exportFullCta}</a>
         ) : (
           <>
-            <button type="button" className="fp-btn fp-btn-primary" onClick={unlock}>{t.exportUnlockCta}</button>
+            <button type="button" className="fp-btn fp-btn-primary" disabled={busy} onClick={unlock}>
+              {busy
+                ? (zh ? "正在前往结账..." : "Opening checkout...")
+                : (zh ? "解锁完整工作簿 ($9)" : "Unlock Full Workbook — $9")}
+            </button>
             {!account.loggedIn && (
               <button
                 type="button"
@@ -149,6 +289,33 @@ export function ExportView({ locale, t }: { locale: SiteLocale; t: Messages }) {
           <li><strong>iPaaS &amp; Security Scorecard</strong> — Weighted procurement sheet for vendor evaluation.</li>
         </ul>
       </div>
+
+      {/* 导出页无边框纯底色 WindSeed 全站会员横幅 */}
+      <section className="fp-allaccess">
+        <div className="fp-allaccess-copy">
+          <div className="fp-tier-head" style={{ justifyContent: "flex-start" }}>
+            <span style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--fp-accent)" }}>
+              {zh ? "WindSeed 全站通用会员" : "WindSeed All-Access Membership"}
+            </span>
+            <span className="fp-promo-pill" style={{ background: "var(--fp-surface)" }}>
+              {zh ? "省 57% · WELCOME25" : "Save 57% · WELCOME25"}
+            </span>
+          </div>
+          <h2>
+            {zh
+              ? "WindSeed All-Access Membership — $6.19/mo（年付结账套用 WELCOME25）"
+              : "WindSeed All-Access Membership — $6.19/mo billed yearly with WELCOME25"}
+          </h2>
+          <p>
+            {zh
+              ? "原价 $99/yr · 省 57% · 一次解锁 128 款总价值 $2,548 的 Pro 产品，包含 FlowPintail Pro。"
+              : "$99/yr regular · Save 57% · unlocks 128 Pro products worth $2,548, including FlowPintail Pro."}
+          </p>
+        </div>
+        <a className="fp-btn fp-btn-primary" href={allAccessUrl} target="_blank" rel="noopener noreferrer">
+          {zh ? "查看全站会员 ($6.19/mo)" : "Get All-Access — $6.19/mo"}
+        </a>
+      </section>
     </main>
   );
 }
@@ -307,7 +474,7 @@ export function LegalView({ kind, locale, t }: { kind: "privacy" | "terms" | "re
         <p className="fp-notice">{t.legalDisclaimer}</p>
         {kind === "privacy" && <><p>FlowPintail uses Windseed Account (Google OAuth) only when you sign in to purchase the Excel workbook, save scenarios, or submit a listing.</p><p>Aggregate visit metrics filter automated bots and never sell email addresses.</p></>}
         {kind === "terms" && <><p>Pricing figures reflect public vendor pages captured on 2026-12-20 for internal budgeting only. Confirm contract quotes, taxes, and overage rates directly with vendors.</p><p>FlowPintail does not provide legal, tax, medical, or HIPAA compliance advice.</p></>}
-        {kind === "refund" && <><p>Pro Workbook ($12 one-time) and Featured Listing ($29 one-time) payments are processed via Dodo Payments. Contact us via feedback within 14 days for any billing error or defective file refund.</p></>}
+        {kind === "refund" && <><p>Pro Workbook ($12 regular, $9 with WELCOME25) and Featured Listing ($29 regular, $20.30 with FOUNDER30) payments are processed via Dodo Payments and covered by a 14-day refund guarantee.</p></>}
         <h2 style={{ marginTop: 20 }}>{t.feedbackTitle}</h2>
         <p>{t.feedbackLead}</p>
         <Suspense fallback={<p>{t.loadingLabel}</p>}><FeedbackFormLazy locale={locale} t={t} /></Suspense>
